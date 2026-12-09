@@ -2049,4 +2049,9 @@
     <string name="sub_agent_template_summarizer_name">Суммаризатор</string>
     <string name="sub_agent_template_summarizer_desc">Превращает длинный текст в короткую упорядоченную сводку.</string>
     <string name="sub_agent_template_summarizer_prompt">Ты составляешь сводки. Сделай короткую сводку с ключевыми пунктами по порядку. Числа, имена и даты оставляй точно как в оригинале.</string>
+    <string name="sub_agent_report_show_more">Показать результат и заметки</string>
+    <string name="sub_agent_report_show_less">Скрыть результат и заметки</string>
+    <string name="sub_agent_report_summary">Сводка</string>
+    <string name="sub_agent_report_result">Результат</string>
+    <string name="sub_agent_report_notes">Заметки</string>
 </resources>

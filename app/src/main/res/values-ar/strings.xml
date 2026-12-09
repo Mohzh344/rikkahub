@@ -2047,4 +2047,9 @@
     <string name="sub_agent_template_summarizer_name">ملخّص</string>
     <string name="sub_agent_template_summarizer_desc">كيحوّل النصوص الطويلة لخلاصة قصيرة ومرتبة.</string>
     <string name="sub_agent_template_summarizer_prompt">نتا كتلخّص. حوّل النص لخلاصة قصيرة فيها النقاط المهمة بالترتيب. خلي الأرقام والأسماء والتواريخ كيف ما هي.</string>
+    <string name="sub_agent_report_show_more">وريني النتيجة والملاحظات</string>
+    <string name="sub_agent_report_show_less">خبي النتيجة والملاحظات</string>
+    <string name="sub_agent_report_summary">الملخص</string>
+    <string name="sub_agent_report_result">النتيجة</string>
+    <string name="sub_agent_report_notes">ملاحظات</string>
 </resources>

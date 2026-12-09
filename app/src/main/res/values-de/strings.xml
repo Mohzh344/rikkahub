@@ -2047,4 +2047,9 @@
     <string name="sub_agent_template_summarizer_name">Zusammenfasser</string>
     <string name="sub_agent_template_summarizer_desc">Macht aus langem Text eine kurze, geordnete Zusammenfassung.</string>
     <string name="sub_agent_template_summarizer_prompt">Du bist ein Zusammenfasser. Fasse den Text kurz zusammen und behalte die Kernpunkte in ihrer Reihenfolge. Zahlen, Namen und Daten bleiben genau wie im Original.</string>
+    <string name="sub_agent_report_show_more">Ergebnis und Notizen anzeigen</string>
+    <string name="sub_agent_report_show_less">Ergebnis und Notizen ausblenden</string>
+    <string name="sub_agent_report_summary">Zusammenfassung</string>
+    <string name="sub_agent_report_result">Ergebnis</string>
+    <string name="sub_agent_report_notes">Notizen</string>
 </resources>

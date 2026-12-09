@@ -2049,4 +2049,9 @@
     <string name="sub_agent_template_summarizer_name">สรุป</string>
     <string name="sub_agent_template_summarizer_desc">เปลี่ยนข้อความยาวให้เป็นสรุปสั้นและเป็นระเบียบ</string>
     <string name="sub_agent_template_summarizer_prompt">คุณเป็นผู้สรุป ย่อข้อความเป็นสรุปสั้นโดยคงประเด็นสำคัญตามลำดับ เก็บตัวเลข ชื่อ และวันที่ให้เหมือนต้นฉบับ</string>
+    <string name="sub_agent_report_show_more">แสดงผลลัพธ์และบันทึก</string>
+    <string name="sub_agent_report_show_less">ซ่อนผลลัพธ์และบันทึก</string>
+    <string name="sub_agent_report_summary">สรุป</string>
+    <string name="sub_agent_report_result">ผลลัพธ์</string>
+    <string name="sub_agent_report_notes">บันทึก</string>
 </resources>

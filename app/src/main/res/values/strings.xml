@@ -2049,4 +2049,9 @@
     <string name="sub_agent_template_summarizer_name">Summarizer</string>
     <string name="sub_agent_template_summarizer_desc">Turns long text into a short, ordered summary.</string>
     <string name="sub_agent_template_summarizer_prompt">You are a summarizer. Turn the text into a short summary with the key points in order. Keep numbers, names and dates exactly as they appear.</string>
+    <string name="sub_agent_report_show_more">Show result and notes</string>
+    <string name="sub_agent_report_show_less">Hide result and notes</string>
+    <string name="sub_agent_report_summary">Summary</string>
+    <string name="sub_agent_report_result">Result</string>
+    <string name="sub_agent_report_notes">Notes</string>
 </resources>

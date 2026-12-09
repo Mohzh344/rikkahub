@@ -2049,4 +2049,9 @@ mDNSアドレス: .localホスト名を使用し、IPを知らなくても同じ
     <string name="sub_agent_template_summarizer_name">要約</string>
     <string name="sub_agent_template_summarizer_desc">長い文章を短く順序立った要約にします。</string>
     <string name="sub_agent_template_summarizer_prompt">あなたは要約担当です。文章を短い要約にまとめ、要点を順番に残してください。数字・名前・日付は原文のままにしてください。</string>
+    <string name="sub_agent_report_show_more">結果とメモを表示</string>
+    <string name="sub_agent_report_show_less">結果とメモを隠す</string>
+    <string name="sub_agent_report_summary">要約</string>
+    <string name="sub_agent_report_result">結果</string>
+    <string name="sub_agent_report_notes">メモ</string>
 </resources>

@@ -2049,4 +2049,9 @@ mDNS 주소: .local 호스트네임을 사용하며, IP를 몰라도 같은 네�
     <string name="sub_agent_template_summarizer_name">요약</string>
     <string name="sub_agent_template_summarizer_desc">긴 글을 짧고 정리된 요약으로 바꿉니다.</string>
     <string name="sub_agent_template_summarizer_prompt">당신은 요약 담당입니다. 글을 짧은 요약으로 정리하고 핵심을 순서대로 남기세요. 숫자, 이름, 날짜는 원문 그대로 두세요.</string>
+    <string name="sub_agent_report_show_more">결과와 메모 보기</string>
+    <string name="sub_agent_report_show_less">결과와 메모 숨기기</string>
+    <string name="sub_agent_report_summary">요약</string>
+    <string name="sub_agent_report_result">결과</string>
+    <string name="sub_agent_report_notes">메모</string>
 </resources>

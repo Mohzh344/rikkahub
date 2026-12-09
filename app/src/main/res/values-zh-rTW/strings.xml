@@ -2047,4 +2047,9 @@
     <string name="sub_agent_template_summarizer_name">摘要</string>
     <string name="sub_agent_template_summarizer_desc">把長文字變成簡短、有條理的摘要。</string>
     <string name="sub_agent_template_summarizer_prompt">你負責寫摘要。把文字濃縮成簡短的摘要，按順序保留重點。數字、名字和日期照原樣保留。</string>
+    <string name="sub_agent_report_show_more">展開結果和備註</string>
+    <string name="sub_agent_report_show_less">收合結果和備註</string>
+    <string name="sub_agent_report_summary">摘要</string>
+    <string name="sub_agent_report_result">結果</string>
+    <string name="sub_agent_report_notes">備註</string>
 </resources>
