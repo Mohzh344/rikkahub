@@ -2056,4 +2056,5 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
     <string name="sub_agent_report_summary">摘要</string>
     <string name="sub_agent_report_result">结果</string>
     <string name="sub_agent_report_notes">备注</string>
+  <string name="stats_page_source_sub_agent">子代理</string>
 </resources>

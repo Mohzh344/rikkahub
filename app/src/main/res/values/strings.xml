@@ -2054,4 +2054,5 @@
     <string name="sub_agent_report_summary">Summary</string>
     <string name="sub_agent_report_result">Result</string>
     <string name="sub_agent_report_notes">Notes</string>
+  <string name="stats_page_source_sub_agent">Sub-agents</string>
 </resources>

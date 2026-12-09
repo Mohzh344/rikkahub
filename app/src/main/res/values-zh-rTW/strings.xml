@@ -2052,4 +2052,5 @@
     <string name="sub_agent_report_summary">摘要</string>
     <string name="sub_agent_report_result">結果</string>
     <string name="sub_agent_report_notes">備註</string>
+  <string name="stats_page_source_sub_agent">子代理</string>
 </resources>

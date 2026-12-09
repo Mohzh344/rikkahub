@@ -2054,4 +2054,5 @@
     <string name="sub_agent_report_summary">Сводка</string>
     <string name="sub_agent_report_result">Результат</string>
     <string name="sub_agent_report_notes">Заметки</string>
+  <string name="stats_page_source_sub_agent">Субагенты</string>
 </resources>

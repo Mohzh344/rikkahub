@@ -2052,4 +2052,5 @@
     <string name="sub_agent_report_summary">الملخص</string>
     <string name="sub_agent_report_result">النتيجة</string>
     <string name="sub_agent_report_notes">ملاحظات</string>
+  <string name="stats_page_source_sub_agent">الوكلاء الفرعيون</string>
 </resources>

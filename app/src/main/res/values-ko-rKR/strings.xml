@@ -2054,4 +2054,5 @@ mDNS 주소: .local 호스트네임을 사용하며, IP를 몰라도 같은 네�
     <string name="sub_agent_report_summary">요약</string>
     <string name="sub_agent_report_result">결과</string>
     <string name="sub_agent_report_notes">메모</string>
+  <string name="stats_page_source_sub_agent">서브 에이전트</string>
 </resources>

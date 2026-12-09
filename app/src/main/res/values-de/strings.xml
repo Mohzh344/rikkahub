@@ -2052,4 +2052,5 @@
     <string name="sub_agent_report_summary">Zusammenfassung</string>
     <string name="sub_agent_report_result">Ergebnis</string>
     <string name="sub_agent_report_notes">Notizen</string>
+  <string name="stats_page_source_sub_agent">Sub-Agenten</string>
 </resources>
