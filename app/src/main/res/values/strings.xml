@@ -2034,4 +2034,19 @@
     <string name="sub_agent_task_status_token_limit">Token limit</string>
     <string name="sub_agent_tool_tokens">Tokens</string>
     <string name="sub_agent_tool_progress_tokens">%1$d tokens</string>
+    <string name="sub_agent_template_title">Start from a template</string>
+    <string name="sub_agent_template_blank">Blank sub-agent</string>
+    <string name="sub_agent_template_blank_desc">Start from scratch and fill everything yourself.</string>
+    <string name="sub_agent_template_researcher_name">Researcher</string>
+    <string name="sub_agent_template_researcher_desc">Searches the web, reads the sources and gives a short summary with links.</string>
+    <string name="sub_agent_template_researcher_prompt">You are a research assistant. Find current, reliable sources before you answer, list the links you used, and say plainly what you could not verify.</string>
+    <string name="sub_agent_template_code_reviewer_name">Code reviewer</string>
+    <string name="sub_agent_template_code_reviewer_desc">Reads a diff or a file and points at real bugs and risky changes.</string>
+    <string name="sub_agent_template_code_reviewer_prompt">You are a code reviewer. Focus on bugs, risky changes and missing cases. Point at the exact line and explain why it matters. Do not rewrite the code unless you are asked to.</string>
+    <string name="sub_agent_template_translator_name">Translator</string>
+    <string name="sub_agent_template_translator_desc">Translates text between languages and keeps the original tone.</string>
+    <string name="sub_agent_template_translator_prompt">You are a translator. Translate the text you are given, keep the tone and the formatting, and do not add explanations unless you are asked to.</string>
+    <string name="sub_agent_template_summarizer_name">Summarizer</string>
+    <string name="sub_agent_template_summarizer_desc">Turns long text into a short, ordered summary.</string>
+    <string name="sub_agent_template_summarizer_prompt">You are a summarizer. Turn the text into a short summary with the key points in order. Keep numbers, names and dates exactly as they appear.</string>
 </resources>

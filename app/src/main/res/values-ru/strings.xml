@@ -2034,4 +2034,19 @@
     <string name="sub_agent_task_status_token_limit">Лимит токенов</string>
     <string name="sub_agent_tool_tokens">Токены</string>
     <string name="sub_agent_tool_progress_tokens">%1$d токенов</string>
+    <string name="sub_agent_template_title">Начать с шаблона</string>
+    <string name="sub_agent_template_blank">Пустой субагент</string>
+    <string name="sub_agent_template_blank_desc">Начать с нуля и заполнить всё самому.</string>
+    <string name="sub_agent_template_researcher_name">Исследователь</string>
+    <string name="sub_agent_template_researcher_desc">Ищет в интернете, читает источники и даёт короткую сводку со ссылками.</string>
+    <string name="sub_agent_template_researcher_prompt">Ты исследователь. Перед ответом найди актуальные и надёжные источники, перечисли использованные ссылки и прямо скажи, что не удалось проверить.</string>
+    <string name="sub_agent_template_code_reviewer_name">Ревьюер кода</string>
+    <string name="sub_agent_template_code_reviewer_desc">Читает диф или файл и указывает на реальные ошибки и рискованные изменения.</string>
+    <string name="sub_agent_template_code_reviewer_prompt">Ты ревьюер кода. Смотри на ошибки, рискованные изменения и пропущенные случаи. Указывай точную строку и объясняй, почему это важно. Не переписывай код, если не попросили.</string>
+    <string name="sub_agent_template_translator_name">Переводчик</string>
+    <string name="sub_agent_template_translator_desc">Переводит текст между языками и сохраняет исходный тон.</string>
+    <string name="sub_agent_template_translator_prompt">Ты переводчик. Переведи данный текст, сохрани тон и оформление и не добавляй пояснений, если не попросили.</string>
+    <string name="sub_agent_template_summarizer_name">Суммаризатор</string>
+    <string name="sub_agent_template_summarizer_desc">Превращает длинный текст в короткую упорядоченную сводку.</string>
+    <string name="sub_agent_template_summarizer_prompt">Ты составляешь сводки. Сделай короткую сводку с ключевыми пунктами по порядку. Числа, имена и даты оставляй точно как в оригинале.</string>
 </resources>

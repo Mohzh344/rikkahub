@@ -2032,4 +2032,19 @@
     <string name="sub_agent_task_status_token_limit">سقف التوكنات</string>
     <string name="sub_agent_tool_tokens">التوكنات</string>
     <string name="sub_agent_tool_progress_tokens">%1$d توكن</string>
+    <string name="sub_agent_template_title">ابدا من قالب</string>
+    <string name="sub_agent_template_blank">وكيل فارغ</string>
+    <string name="sub_agent_template_blank_desc">ابدا من الصفر وعمّر كلشي بيدك.</string>
+    <string name="sub_agent_template_researcher_name">باحث</string>
+    <string name="sub_agent_template_researcher_desc">كيقلب فالويب، كيقرا المصادر وكيعطيك خلاصة قصيرة بالروابط.</string>
+    <string name="sub_agent_template_researcher_prompt">نتا مساعد بحث. قبل ما تجاوب، قلّب على مصادر حديثة وموثوقة، عطي الروابط اللي استعملت، وقول بوضوح شنو ما قدرتيش تتأكد منو.</string>
+    <string name="sub_agent_template_code_reviewer_name">مراجع كود</string>
+    <string name="sub_agent_template_code_reviewer_desc">كيقرا الـdiff ولا الملف وكيشير على البَغّات والتغييرات الخطيرة.</string>
+    <string name="sub_agent_template_code_reviewer_prompt">نتا مراجع كود. ركّز على البَغّات والتغييرات اللي فيها خطر والحالات اللي ناقصة. أشير على السطر بالضبط واشرح علاش مهم. ما تعاودش تكتب الكود إلا إلا طلبو منك.</string>
+    <string name="sub_agent_template_translator_name">مترجم</string>
+    <string name="sub_agent_template_translator_desc">كيترجم النصوص بين اللغات وكيحافظ على الأسلوب الأصلي.</string>
+    <string name="sub_agent_template_translator_prompt">نتا مترجم. ترجم النص اللي عطاوه ليك، حافظ على الأسلوب والتنسيق، وما تزيدش شرح إلا إلا طلبو منك.</string>
+    <string name="sub_agent_template_summarizer_name">ملخّص</string>
+    <string name="sub_agent_template_summarizer_desc">كيحوّل النصوص الطويلة لخلاصة قصيرة ومرتبة.</string>
+    <string name="sub_agent_template_summarizer_prompt">نتا كتلخّص. حوّل النص لخلاصة قصيرة فيها النقاط المهمة بالترتيب. خلي الأرقام والأسماء والتواريخ كيف ما هي.</string>
 </resources>

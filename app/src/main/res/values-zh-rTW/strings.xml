@@ -2032,4 +2032,19 @@
     <string name="sub_agent_task_status_token_limit">達到 token 上限</string>
     <string name="sub_agent_tool_tokens">token</string>
     <string name="sub_agent_tool_progress_tokens">%1$d 個 token</string>
+    <string name="sub_agent_template_title">從範本開始</string>
+    <string name="sub_agent_template_blank">空白子代理</string>
+    <string name="sub_agent_template_blank_desc">從零開始，全部自己填寫。</string>
+    <string name="sub_agent_template_researcher_name">研究員</string>
+    <string name="sub_agent_template_researcher_desc">上網查資料、讀來源，給出帶連結的簡短摘要。</string>
+    <string name="sub_agent_template_researcher_prompt">你是研究助理。回答前先查最新的可靠來源，列出你用到的連結，無法確認的地方要直說。</string>
+    <string name="sub_agent_template_code_reviewer_name">程式碼審查</string>
+    <string name="sub_agent_template_code_reviewer_desc">讀 diff 或檔案，指出真正的 bug 和有風險的改動。</string>
+    <string name="sub_agent_template_code_reviewer_prompt">你是程式碼審查者。關注 bug、有風險的改動和遺漏的情況，指出具體行並說明為什麼重要。沒有被要求就不要重寫程式碼。</string>
+    <string name="sub_agent_template_translator_name">翻譯</string>
+    <string name="sub_agent_template_translator_desc">在語言之間翻譯，保留原本的語氣。</string>
+    <string name="sub_agent_template_translator_prompt">你是翻譯。翻譯給定的文字，保留語氣和格式，沒有被要求就不要添加解釋。</string>
+    <string name="sub_agent_template_summarizer_name">摘要</string>
+    <string name="sub_agent_template_summarizer_desc">把長文字變成簡短、有條理的摘要。</string>
+    <string name="sub_agent_template_summarizer_prompt">你負責寫摘要。把文字濃縮成簡短的摘要，按順序保留重點。數字、名字和日期照原樣保留。</string>
 </resources>

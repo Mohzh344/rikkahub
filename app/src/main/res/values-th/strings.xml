@@ -2034,4 +2034,19 @@
     <string name="sub_agent_task_status_token_limit">ถึงโควตาโทเคน</string>
     <string name="sub_agent_tool_tokens">โทเคน</string>
     <string name="sub_agent_tool_progress_tokens">%1$d โทเคน</string>
+    <string name="sub_agent_template_title">เริ่มจากเทมเพลต</string>
+    <string name="sub_agent_template_blank">เอเจนต์ย่อยเปล่า</string>
+    <string name="sub_agent_template_blank_desc">เริ่มจากศูนย์แล้วกรอกเองทั้งหมด</string>
+    <string name="sub_agent_template_researcher_name">นักค้นคว้า</string>
+    <string name="sub_agent_template_researcher_desc">ค้นเว็บ อ่านแหล่งข้อมูล แล้วสรุปสั้นๆ พร้อมลิงก์</string>
+    <string name="sub_agent_template_researcher_prompt">คุณเป็นผู้ช่วยค้นคว้า ค้นหาแหล่งข้อมูลที่ทันสมัยและน่าเชื่อถือก่อนตอบ ระบุลิงก์ที่ใช้ และบอกตรงๆ ว่าส่วนไหนตรวจสอบไม่ได้</string>
+    <string name="sub_agent_template_code_reviewer_name">ผู้ตรวจโค้ด</string>
+    <string name="sub_agent_template_code_reviewer_desc">อ่าน diff หรือไฟล์ แล้วชี้บั๊กจริงและจุดที่เสี่ยง</string>
+    <string name="sub_agent_template_code_reviewer_prompt">คุณเป็นผู้ตรวจโค้ด เน้นบั๊ก การเปลี่ยนแปลงที่มีความเสี่ยง และกรณีที่ตกหล่น ชี้บรรทัดที่แน่นอนและอธิบายว่าทำไมสำคัญ อย่าเขียนโค้ดใหม่ถ้าไม่ได้ขอ</string>
+    <string name="sub_agent_template_translator_name">นักแปล</string>
+    <string name="sub_agent_template_translator_desc">แปลข้อความระหว่างภาษาและคงน้ำเสียงเดิมไว้</string>
+    <string name="sub_agent_template_translator_prompt">คุณเป็นนักแปล แปลข้อความที่ได้รับ คงน้ำเสียงและการจัดรูปแบบไว้ และอย่าเพิ่มคำอธิบายถ้าไม่ได้ขอ</string>
+    <string name="sub_agent_template_summarizer_name">สรุป</string>
+    <string name="sub_agent_template_summarizer_desc">เปลี่ยนข้อความยาวให้เป็นสรุปสั้นและเป็นระเบียบ</string>
+    <string name="sub_agent_template_summarizer_prompt">คุณเป็นผู้สรุป ย่อข้อความเป็นสรุปสั้นโดยคงประเด็นสำคัญตามลำดับ เก็บตัวเลข ชื่อ และวันที่ให้เหมือนต้นฉบับ</string>
 </resources>

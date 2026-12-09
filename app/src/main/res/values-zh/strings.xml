@@ -2036,4 +2036,19 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
     <string name="sub_agent_task_status_token_limit">达到 token 上限</string>
     <string name="sub_agent_tool_tokens">token</string>
     <string name="sub_agent_tool_progress_tokens">%1$d 个 token</string>
+    <string name="sub_agent_template_title">从模板开始</string>
+    <string name="sub_agent_template_blank">空白子代理</string>
+    <string name="sub_agent_template_blank_desc">从零开始，全部自己填写。</string>
+    <string name="sub_agent_template_researcher_name">研究员</string>
+    <string name="sub_agent_template_researcher_desc">上网查资料、读来源，给出带链接的简短摘要。</string>
+    <string name="sub_agent_template_researcher_prompt">你是研究助理。回答前先查最新的可靠来源，列出你用到的链接，无法确认的地方要直说。</string>
+    <string name="sub_agent_template_code_reviewer_name">代码审查</string>
+    <string name="sub_agent_template_code_reviewer_desc">读 diff 或文件，指出真正的 bug 和有风险的改动。</string>
+    <string name="sub_agent_template_code_reviewer_prompt">你是代码审查者。关注 bug、有风险的改动和遗漏的情况，指出具体行并说明为什么重要。没有被要求就不要重写代码。</string>
+    <string name="sub_agent_template_translator_name">翻译</string>
+    <string name="sub_agent_template_translator_desc">在语言之间翻译，保留原本的语气。</string>
+    <string name="sub_agent_template_translator_prompt">你是翻译。翻译给定的文本，保留语气和格式，没有被要求就不要添加解释。</string>
+    <string name="sub_agent_template_summarizer_name">摘要</string>
+    <string name="sub_agent_template_summarizer_desc">把长文本变成简短、有条理的摘要。</string>
+    <string name="sub_agent_template_summarizer_prompt">你负责写摘要。把文本压缩成简短的摘要，按顺序保留要点。数字、名字和日期照原样保留。</string>
 </resources>

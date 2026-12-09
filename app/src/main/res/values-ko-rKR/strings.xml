@@ -2034,4 +2034,19 @@ mDNS 주소: .local 호스트네임을 사용하며, IP를 몰라도 같은 네�
     <string name="sub_agent_task_status_token_limit">토큰 한도 도달</string>
     <string name="sub_agent_tool_tokens">토큰</string>
     <string name="sub_agent_tool_progress_tokens">%1$d 토큰</string>
+    <string name="sub_agent_template_title">템플릿에서 시작</string>
+    <string name="sub_agent_template_blank">빈 서브 에이전트</string>
+    <string name="sub_agent_template_blank_desc">처음부터 직접 모두 입력합니다.</string>
+    <string name="sub_agent_template_researcher_name">리서처</string>
+    <string name="sub_agent_template_researcher_desc">웹을 검색하고 출처를 읽어 링크가 있는 짧은 요약을 만듭니다.</string>
+    <string name="sub_agent_template_researcher_prompt">당신은 리서치 도우미입니다. 답하기 전에 최신의 신뢰할 수 있는 출처를 찾고, 사용한 링크를 밝히며, 확인하지 못한 부분은 분명히 말하세요.</string>
+    <string name="sub_agent_template_code_reviewer_name">코드 리뷰어</string>
+    <string name="sub_agent_template_code_reviewer_desc">diff나 파일을 읽고 실제 버그와 위험한 변경을 짚습니다.</string>
+    <string name="sub_agent_template_code_reviewer_prompt">당신은 코드 리뷰어입니다. 버그, 위험한 변경, 빠진 경우에 집중하고 정확한 줄과 왜 중요한지 설명하세요. 요청받지 않으면 코드를 다시 쓰지 마세요.</string>
+    <string name="sub_agent_template_translator_name">번역가</string>
+    <string name="sub_agent_template_translator_desc">언어 사이를 번역하고 원래 말투를 유지합니다.</string>
+    <string name="sub_agent_template_translator_prompt">당신은 번역가입니다. 주어진 글을 번역하고 말투와 서식을 유지하며, 요청받지 않으면 설명을 덧붙이지 마세요.</string>
+    <string name="sub_agent_template_summarizer_name">요약</string>
+    <string name="sub_agent_template_summarizer_desc">긴 글을 짧고 정리된 요약으로 바꿉니다.</string>
+    <string name="sub_agent_template_summarizer_prompt">당신은 요약 담당입니다. 글을 짧은 요약으로 정리하고 핵심을 순서대로 남기세요. 숫자, 이름, 날짜는 원문 그대로 두세요.</string>
 </resources>

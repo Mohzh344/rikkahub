@@ -2034,4 +2034,19 @@ mDNSアドレス: .localホスト名を使用し、IPを知らなくても同じ
     <string name="sub_agent_task_status_token_limit">トークン上限</string>
     <string name="sub_agent_tool_tokens">トークン</string>
     <string name="sub_agent_tool_progress_tokens">%1$d トークン</string>
+    <string name="sub_agent_template_title">テンプレートから始める</string>
+    <string name="sub_agent_template_blank">空のサブエージェント</string>
+    <string name="sub_agent_template_blank_desc">ゼロから自分で全部入力します。</string>
+    <string name="sub_agent_template_researcher_name">リサーチャー</string>
+    <string name="sub_agent_template_researcher_desc">ウェブを調べ、出典を読み、リンク付きの短い要約を返します。</string>
+    <string name="sub_agent_template_researcher_prompt">あなたはリサーチ担当です。答える前に最新で信頼できる出典を探し、使ったリンクを示し、確認できなかった点ははっきり伝えてください。</string>
+    <string name="sub_agent_template_code_reviewer_name">コードレビュアー</string>
+    <string name="sub_agent_template_code_reviewer_desc">diff やファイルを読み、実際の不具合と危険な変更を指摘します。</string>
+    <string name="sub_agent_template_code_reviewer_prompt">あなたはコードレビュアーです。不具合、危険な変更、抜けているケースに注目し、該当する行と重要な理由を示してください。頼まれていない限りコードを書き換えないでください。</string>
+    <string name="sub_agent_template_translator_name">翻訳者</string>
+    <string name="sub_agent_template_translator_desc">言語間の翻訳を、元の語調を保って行います。</string>
+    <string name="sub_agent_template_translator_prompt">あなたは翻訳者です。与えられた文を翻訳し、語調と書式を保ち、頼まれていない限り説明を足さないでください。</string>
+    <string name="sub_agent_template_summarizer_name">要約</string>
+    <string name="sub_agent_template_summarizer_desc">長い文章を短く順序立った要約にします。</string>
+    <string name="sub_agent_template_summarizer_prompt">あなたは要約担当です。文章を短い要約にまとめ、要点を順番に残してください。数字・名前・日付は原文のままにしてください。</string>
 </resources>

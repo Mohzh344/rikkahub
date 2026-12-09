@@ -27,8 +27,10 @@ class SettingSubAgentVM(
         )
 
     /** 新建一个空子代理并返回，页面拿到后直接跳到详情页填内容 */
-    fun createSubAgent(): SubAgent {
-        val agent = SubAgent()
+    fun createSubAgent(): SubAgent = createSubAgent(SubAgent())
+
+    /** 用传进来的配置（模板或者空白）新建一个子代理并返回 */
+    fun createSubAgent(agent: SubAgent): SubAgent {
         viewModelScope.launch {
             settingsStore.update { settings ->
                 settings.copy(subAgents = settings.subAgents + agent)

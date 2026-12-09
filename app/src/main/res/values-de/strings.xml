@@ -2032,4 +2032,19 @@
     <string name="sub_agent_task_status_token_limit">Token-Limit</string>
     <string name="sub_agent_tool_tokens">Token</string>
     <string name="sub_agent_tool_progress_tokens">%1$d Token</string>
+    <string name="sub_agent_template_title">Mit einer Vorlage starten</string>
+    <string name="sub_agent_template_blank">Leerer Sub-Agent</string>
+    <string name="sub_agent_template_blank_desc">Von vorne anfangen und alles selbst ausfüllen.</string>
+    <string name="sub_agent_template_researcher_name">Recherche-Assistent</string>
+    <string name="sub_agent_template_researcher_desc">Sucht im Web, liest die Quellen und liefert eine kurze Zusammenfassung mit Links.</string>
+    <string name="sub_agent_template_researcher_prompt">Du bist ein Recherche-Assistent. Suche aktuelle, verlässliche Quellen, bevor du antwortest, nenne die verwendeten Links und sage klar, was du nicht prüfen konntest.</string>
+    <string name="sub_agent_template_code_reviewer_name">Code-Reviewer</string>
+    <string name="sub_agent_template_code_reviewer_desc">Liest einen Diff oder eine Datei und nennt echte Fehler und riskante Änderungen.</string>
+    <string name="sub_agent_template_code_reviewer_prompt">Du bist Code-Reviewer. Konzentriere dich auf Fehler, riskante Änderungen und fehlende Fälle. Nenne die genaue Zeile und erkläre, warum es wichtig ist. Schreibe den Code nicht um, wenn du nicht darum gebeten wirst.</string>
+    <string name="sub_agent_template_translator_name">Übersetzer</string>
+    <string name="sub_agent_template_translator_desc">Übersetzt Texte zwischen Sprachen und behält den ursprünglichen Ton bei.</string>
+    <string name="sub_agent_template_translator_prompt">Du bist Übersetzer. Übersetze den gegebenen Text, behalte Ton und Formatierung bei und ergänze keine Erklärungen, wenn du nicht darum gebeten wirst.</string>
+    <string name="sub_agent_template_summarizer_name">Zusammenfasser</string>
+    <string name="sub_agent_template_summarizer_desc">Macht aus langem Text eine kurze, geordnete Zusammenfassung.</string>
+    <string name="sub_agent_template_summarizer_prompt">Du bist ein Zusammenfasser. Fasse den Text kurz zusammen und behalte die Kernpunkte in ihrer Reihenfolge. Zahlen, Namen und Daten bleiben genau wie im Original.</string>
 </resources>
