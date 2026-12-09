@@ -30,10 +30,55 @@ internal fun buildSubAgentSystemPrompt(agent: SubAgent): String = buildString {
             "and you cannot see the main conversation."
     )
     appendLine("Do the task with the tools you have and reply with the result.")
-    append(
+    appendLine(
         "If you need something you cannot get (missing information, a decision, or a tool you do not have), " +
             "say exactly what you need in your reply so the main assistant can follow up with a new task."
     )
+    appendLine()
+    append(SUB_AGENT_REPORT_INSTRUCTIONS)
+}
+
+/** 固定的三段式报告格式，主对话的卡片先显示摘要，其余折叠 */
+const val SUB_AGENT_REPORT_INSTRUCTIONS = """
+    ## Report format
+    Reply with exactly these three sections, in this order and with these headings:
+    ## Summary
+    One or two sentences saying what you did and how it ended.
+    ## Result
+    The actual answer or the work you produced.
+    ## Notes
+    Problems, open questions or anything that needs follow-up. Write "None" when there is nothing.
+""".trimIndent()
+
+/** 一次子代理任务拆开后的三段 */
+data class SubAgentReport(
+    val summary: String,
+    val result: String,
+    val notes: String,
+)
+
+private val SUMMARY_HEADING = Regex("(?m)^#{1,6}\\s*Summary\\s*$", RegexOption.IGNORE_CASE)
+private val RESULT_HEADING = Regex("(?m)^#{1,6}\\s*Result\\s*$", RegexOption.IGNORE_CASE)
+private val NOTES_HEADING = Regex("(?m)^#{1,6}\\s*Notes\\s*$", RegexOption.IGNORE_CASE)
+
+/**
+ * 把回复按三段式拆开；模型没按格式写（缺标题或顺序不对）时返回 null，调用方就当整段是结果，不报错。
+ */
+internal fun parseSubAgentReport(reply: String): SubAgentReport? {
+    val text = reply.trim()
+    if (text.isEmpty()) return null
+    val summaryMatch = SUMMARY_HEADING.find(text) ?: return null
+    val resultMatch = RESULT_HEADING.find(text, summaryMatch.range.last + 1) ?: return null
+    val notesMatch = NOTES_HEADING.find(text, resultMatch.range.last + 1)
+    val summary = text.substring(summaryMatch.range.last + 1, resultMatch.range.first).trim()
+    val result = if (notesMatch == null) {
+        text.substring(resultMatch.range.last + 1).trim()
+    } else {
+        text.substring(resultMatch.range.last + 1, notesMatch.range.first).trim()
+    }
+    val notes = notesMatch?.let { text.substring(it.range.last + 1).trim() }.orEmpty()
+    if (summary.isEmpty() && result.isEmpty()) return null
+    return SubAgentReport(summary = summary, result = result, notes = notes)
 }
 
 /**

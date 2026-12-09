@@ -24,6 +24,7 @@ import me.rerere.hugeicons.stroke.AiMagic
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.ai.subagent.SubAgentProgress
 import me.rerere.rikkahub.data.ai.tools.DELEGATE_SUB_AGENT_TOOL
+import me.rerere.rikkahub.data.ai.subagent.parseSubAgentReport
 import me.rerere.rikkahub.data.ai.tools.SUB_AGENT_FAILURE_PREFIX
 import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.datastore.SettingsStore
@@ -62,7 +63,8 @@ object SubAgentToolUI : ToolUIRenderer {
 
     @Composable
     override fun Summary(context: ToolUIContext) {
-        val task = taskText(context)
+        val summary = parseSubAgentReport(replyText(context))?.summary
+        val task = summary?.takeIf { it.isNotBlank() } ?: taskText(context)
         if (task.isBlank()) return
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (context.loading) {

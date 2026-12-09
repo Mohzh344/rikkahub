@@ -13,6 +13,7 @@ import me.rerere.ai.ui.UIMessagePart
 import me.rerere.rikkahub.data.ai.subagent.SubAgentApprovalRegistry
 import me.rerere.rikkahub.data.ai.subagent.SubAgentRunner
 import me.rerere.rikkahub.data.datastore.Settings
+import me.rerere.rikkahub.data.model.ApprovalMode
 import me.rerere.rikkahub.data.model.SubAgent
 import me.rerere.rikkahub.data.model.SubAgentApprovalMode
 import me.rerere.rikkahub.utils.JsonInstantPretty
@@ -28,6 +29,9 @@ const val DELEGATE_SUB_AGENT_TOOL = "delegate_to_sub_agent"
  */
 const val SUB_AGENT_FAILURE_PREFIX = "[sub-agent failed] "
 
+/** 回到主助手的回复最多这么长，剩下的留在任务页里 */
+const val SUB_AGENT_REPLY_MAX_CHARS = 4_000
+
 /**
  * 委派工具：一个用来查有哪些子代理，一个用来把任务交给其中某个。
  *
@@ -38,6 +42,7 @@ fun createSubAgentTools(
     conversationId: Uuid,
     runner: SubAgentRunner,
     approvalRegistry: SubAgentApprovalRegistry,
+    mainApprovalMode: ApprovalMode,
 ): List<Tool> {
     val listTool = Tool(
         name = LIST_SUB_AGENTS_TOOL,
@@ -98,7 +103,7 @@ fun createSubAgentTools(
             needsDelegationApproval(agent, conversationId, approvalRegistry)
         },
         execute = { input ->
-            listOf(UIMessagePart.Text(delegateToSubAgent(runner, conversationId, input.jsonObject)))
+            listOf(UIMessagePart.Text(delegateToSubAgent(runner, conversationId, mainApprovalMode, input.jsonObject)))
         },
     )
 
@@ -109,6 +114,7 @@ fun createSubAgentTools(
 private suspend fun delegateToSubAgent(
     runner: SubAgentRunner,
     conversationId: Uuid,
+    mainApprovalMode: ApprovalMode,
     input: JsonObject,
 ): String {
     val agentIdText = input["agent_id"]?.jsonPrimitive?.contentOrNull.orEmpty()
@@ -117,9 +123,14 @@ private suspend fun delegateToSubAgent(
         return "${SUB_AGENT_FAILURE_PREFIX}\"$agentIdText\" is not a valid sub-agent id."
     }
     val task = input["task"]?.jsonPrimitive?.contentOrNull.orEmpty()
-    val result = runner.delegate(parsedId, conversationId, task)
+    val result = runner.delegate(parsedId, conversationId, task, mainApprovalMode)
     return if (result.isSuccess) {
-        result.reply
+        if (result.reply.length <= SUB_AGENT_REPLY_MAX_CHARS) {
+            result.reply
+        } else {
+            result.reply.take(SUB_AGENT_REPLY_MAX_CHARS) +
+                "\n\n[truncated: the full reply is in the sub-agent tasks screen]"
+        }
     } else {
         SUB_AGENT_FAILURE_PREFIX + (result.error ?: "The sub-agent did not return a result.")
     }

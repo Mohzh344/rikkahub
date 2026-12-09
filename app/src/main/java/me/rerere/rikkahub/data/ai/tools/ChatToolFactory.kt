@@ -71,7 +71,15 @@ class ChatToolFactory(
             }
             addAll(localTools.getTools(assistant.localTools))
             if (assistant.enableSubAgents) {
-                addAll(createSubAgentTools(settings, conversationId, subAgentRunner(), subAgentApprovalRegistry))
+                addAll(
+                    createSubAgentTools(
+                        settings = settings,
+                        conversationId = conversationId,
+                        runner = subAgentRunner(),
+                        approvalRegistry = subAgentApprovalRegistry,
+                        mainApprovalMode = assistant.approvalMode,
+                    )
+                )
             }
             if (assistant.enableRecentChatsReference) {
                 addAll(createConversationTools(conversationRepository, assistant.id))

@@ -6,6 +6,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -14,17 +19,23 @@ import kotlinx.coroutines.withTimeout
 import me.rerere.ai.agent.AgentEvent
 import me.rerere.ai.agent.AgentFinishReason
 import me.rerere.ai.agent.runAgent
+import me.rerere.ai.core.InputSchema
+import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessage
+import me.rerere.ai.ui.UIMessagePart
 import me.rerere.rikkahub.data.ai.ChatRequestFactory
 import me.rerere.rikkahub.data.ai.ChatTurnContext
 import me.rerere.rikkahub.data.ai.UsageSource
 import me.rerere.rikkahub.data.ai.tools.ChatToolFactory
+import me.rerere.rikkahub.data.ai.tools.REQUEST_APPROVAL_TOOL
 import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.datastore.findModelById
 import me.rerere.rikkahub.data.datastore.findProvider
 import me.rerere.rikkahub.data.model.Assistant
+import me.rerere.rikkahub.data.model.ApprovalMode
 import me.rerere.rikkahub.data.model.SubAgent
+import me.rerere.rikkahub.data.model.SubAgentApprovalMode
 import me.rerere.rikkahub.data.model.SubAgentTaskStatus
 import me.rerere.rikkahub.data.repository.SubAgentRepository
 import java.util.concurrent.ConcurrentHashMap
@@ -54,11 +65,17 @@ class SubAgentRunner(
     private val chatRequestFactory: ChatRequestFactory,
     private val repository: SubAgentRepository,
     private val progress: SubAgentProgress,
+    private val approvalBridge: SubAgentApprovalBridge,
 ) {
     // 同一个对话里对同一个子代理的调用串行执行；不同子代理之间可以并行
     private val locks = ConcurrentHashMap<String, Mutex>()
 
-    suspend fun delegate(agentId: Uuid, conversationId: Uuid, task: String): SubAgentRunResult {
+    suspend fun delegate(
+        agentId: Uuid,
+        conversationId: Uuid,
+        task: String,
+        mainApprovalMode: ApprovalMode = ApprovalMode.ALWAYS,
+    ): SubAgentRunResult {
         val settings = settingsStore.awaitLoaded()
         val agent = settings.subAgents.find { it.id == agentId }
             ?: return SubAgentRunResult(
@@ -81,7 +98,7 @@ class SubAgentRunner(
             )
         }
         val lock = locks.computeIfAbsent("$conversationId|${agent.id}") { Mutex() }
-        return lock.withLock { run(agent, settings, conversationId, task.trim()) }
+        return lock.withLock { run(agent, settings, conversationId, task.trim(), mainApprovalMode) }
     }
 
     private suspend fun run(
@@ -89,6 +106,7 @@ class SubAgentRunner(
         settings: Settings,
         conversationId: Uuid,
         task: String,
+        mainApprovalMode: ApprovalMode,
     ): SubAgentRunResult {
         val taskId = repository.startTask(agent.id, conversationId, task)
         progress.start(agent.id)
@@ -102,11 +120,17 @@ class SubAgentRunner(
             val provider = model.findProvider(settings.providers)
                 ?: return fail(taskId, "The provider of sub-agent \"${agent.name}\" was removed.")
             val assistant = agent.toAssistant()
-            val tools = chatToolFactory.createTools(
-                settings = settings,
-                assistant = assistant,
-                model = model,
+            val tools = applySubAgentApproval(
+                tools = chatToolFactory.createTools(
+                    settings = settings,
+                    assistant = assistant,
+                    model = model,
+                    conversationId = conversationId,
+                ),
+                agent = agent,
                 conversationId = conversationId,
+                mainApprovalMode = mainApprovalMode,
+                bridge = approvalBridge,
             )
             val turn = ChatTurnContext(
                 settings = settings,
@@ -237,6 +261,100 @@ class SubAgentRunner(
     }
 }
 
+/**
+ * 按子代理的审批方式包一层工具。
+ *
+ * - 一次任务一次批准、不打扰：工具原样跑（前者在委派时已经问过）。
+ * - 跟随主助手：主助手是「每个都问」时每个工具都先问；是「智能」时给它 request_approval；
+ *   「不问」时全部直接跑。
+ */
+internal fun applySubAgentApproval(
+    tools: List<Tool>,
+    agent: SubAgent,
+    conversationId: Uuid,
+    mainApprovalMode: ApprovalMode,
+    bridge: SubAgentApprovalBridge,
+): List<Tool> = when (agent.approvalMode) {
+    SubAgentApprovalMode.ONCE, SubAgentApprovalMode.NEVER -> tools
+    SubAgentApprovalMode.FOLLOW -> when (mainApprovalMode) {
+        ApprovalMode.NEVER -> tools
+        ApprovalMode.SMART -> tools + createSubAgentRequestApprovalTool(agent, conversationId, bridge)
+        ApprovalMode.ALWAYS -> tools.map { tool ->
+            tool.copy(
+                needsApproval = { false },
+                execute = { input ->
+                    val decision = bridge.request(
+                        SubAgentApprovalRequest(
+                            id = Uuid.random().toString(),
+                            conversationId = conversationId,
+                            agentId = agent.id,
+                            agentName = agent.name.ifBlank { "sub-agent" },
+                            action = tool.name,
+                            reason = "",
+                        )
+                    )
+                    if (decision.approved) {
+                        tool.execute(input)
+                    } else {
+                        listOf(
+                            UIMessagePart.Text(
+                                "[denied by user] ${decision.note.ifBlank { "No reason provided" }}. " +
+                                    "Do not run this action again; continue with what you can do."
+                            )
+                        )
+                    }
+                },
+            )
+        }
+    }
+}
+
+/** 跟随「智能」模式时给子代理的请求批准工具，批准结果来自主对话里的卡片 */
+private fun createSubAgentRequestApprovalTool(
+    agent: SubAgent,
+    conversationId: Uuid,
+    bridge: SubAgentApprovalBridge,
+): Tool = Tool(
+    name = REQUEST_APPROVAL_TOOL,
+    description = "Ask the user to approve one action before you take it. Call it before the action, never after.",
+    parameters = {
+        InputSchema.Obj(
+            properties = buildJsonObject {
+                put("action", buildJsonObject {
+                    put("type", "string")
+                    put("description", "The action you are about to take, in one line")
+                })
+                put("reason", buildJsonObject {
+                    put("type", "string")
+                    put("description", "Why this action needs the user's approval")
+                })
+            },
+            required = listOf("action", "reason"),
+        )
+    },
+    execute = { input ->
+        val action = input.jsonObject["action"]?.jsonPrimitive?.contentOrNull.orEmpty()
+        val reason = input.jsonObject["reason"]?.jsonPrimitive?.contentOrNull.orEmpty()
+        val decision = bridge.request(
+            SubAgentApprovalRequest(
+                id = Uuid.random().toString(),
+                conversationId = conversationId,
+                agentId = agent.id,
+                agentName = agent.name.ifBlank { "sub-agent" },
+                action = action,
+                reason = reason,
+            )
+        )
+        val text = if (decision.approved) {
+            "The user approved this action. Carry it out now."
+        } else {
+            "[denied by user] ${decision.note.ifBlank { "No reason provided" }}. " +
+                "Do not repeat this request; continue with what you can do."
+        }
+        listOf(UIMessagePart.Text(text))
+    },
+)
+
 /** 把子代理配置变成一份只用于本次运行的助手配置：独立模型、提示词和工具白名单，且不能再委派 */
 private fun SubAgent.toAssistant(): Assistant = Assistant(
     id = id,
@@ -249,6 +367,8 @@ private fun SubAgent.toAssistant(): Assistant = Assistant(
     enableWebSearch = enableWebSearch,
     // 子代理不能再委派，否则会自己调自己
     enableSubAgents = false,
+    // 审批由 SubAgentRunner 按子代理自己的设置处理，这里先把工具层的审批全部关掉
+    approvalMode = ApprovalMode.NEVER,
     // 后台任务不需要流式输出，一次拿完整回复更省事
     streamOutput = false,
 )
