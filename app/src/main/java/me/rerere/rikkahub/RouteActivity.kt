@@ -132,6 +132,9 @@ import me.rerere.rikkahub.ui.pages.setting.SettingSearchPage
 import me.rerere.rikkahub.ui.pages.setting.SettingMediaPage
 import me.rerere.rikkahub.ui.pages.setting.SettingMediaProviderDetailPage
 import me.rerere.rikkahub.ui.pages.setting.SettingSpeechPage
+import me.rerere.rikkahub.ui.pages.setting.SettingSubAgentDetailPage
+import me.rerere.rikkahub.ui.pages.setting.SettingSubAgentPage
+import me.rerere.rikkahub.ui.pages.setting.SettingSubAgentTasksPage
 import me.rerere.rikkahub.ui.pages.setting.SettingWebPage
 import me.rerere.rikkahub.ui.pages.quickstart.QuickStartPage
 import me.rerere.rikkahub.ui.pages.share.handler.ShareHandlerPage
@@ -413,6 +416,18 @@ class RouteActivity : ComponentActivity() {
 
                             entry<Screen.AssistantLocalTool> { key ->
                                 AssistantLocalToolPage(key.id)
+                            }
+
+                            entry<Screen.SettingSubAgents> {
+                                SettingSubAgentPage()
+                            }
+
+                            entry<Screen.SettingSubAgentDetail> { key ->
+                                SettingSubAgentDetailPage(key.agentId)
+                            }
+
+                            entry<Screen.SettingSubAgentTasks> { key ->
+                                SettingSubAgentTasksPage(key.agentId)
                             }
 
                             entry<Screen.AssistantInjections> { key ->
@@ -697,6 +712,15 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data class AssistantMcp(val id: String) : Screen
+
+    @Serializable
+    data object SettingSubAgents : Screen
+
+    @Serializable
+    data class SettingSubAgentDetail(val agentId: String) : Screen
+
+    @Serializable
+    data class SettingSubAgentTasks(val agentId: String) : Screen
 
     @Serializable
     data class AssistantLocalTool(val id: String) : Screen

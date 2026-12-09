@@ -232,6 +232,14 @@ private fun AssistantLocalToolContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         CardGroup {
+            switchItem(
+                checked = assistant.enableSubAgents,
+                onCheckedChange = { onUpdate(assistant.copy(enableSubAgents = it)) },
+                supportingContent = { Text(stringResource(R.string.assistant_page_sub_agents_desc)) },
+                headlineContent = { Text(stringResource(R.string.assistant_page_sub_agents)) },
+            )
+        }
+        CardGroup {
             toolItem(
                 option = LocalToolOption.JavascriptEngine,
                 icon = HugeIcons.JavaScript,

@@ -2,6 +2,9 @@ package me.rerere.rikkahub.di
 
 import me.rerere.rikkahub.ui.pages.assistant.AssistantVM
 import me.rerere.rikkahub.ui.pages.assistant.detail.AssistantDetailVM
+import me.rerere.rikkahub.ui.pages.setting.SettingSubAgentDetailVM
+import me.rerere.rikkahub.ui.pages.setting.SettingSubAgentTasksVM
+import me.rerere.rikkahub.ui.pages.setting.SettingSubAgentVM
 import me.rerere.rikkahub.ui.pages.backup.BackupVM
 import me.rerere.rikkahub.ui.pages.chat.ChatDrawerVM
 import me.rerere.rikkahub.ui.pages.chat.ChatVM
@@ -59,6 +62,27 @@ val viewModelModule = module {
             filesManager = get(),
             skillManager = get(),
             workspaceRepository = get(),
+        )
+    }
+    viewModel<SettingSubAgentVM> {
+        SettingSubAgentVM(
+            settingsStore = get(),
+            subAgentRepository = get(),
+        )
+    }
+    viewModel<SettingSubAgentDetailVM> {
+        SettingSubAgentDetailVM(
+            agentId = it.get(),
+            settingsStore = get(),
+            subAgentRepository = get(),
+        )
+    }
+    viewModel<SettingSubAgentTasksVM> {
+        SettingSubAgentTasksVM(
+            agentId = it.get(),
+            subAgentRepository = get(),
+            conversationRepository = get(),
+            settingsStore = get(),
         )
     }
     viewModel<MemoryFileVM> {

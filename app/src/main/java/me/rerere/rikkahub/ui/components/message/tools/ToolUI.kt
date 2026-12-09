@@ -104,6 +104,7 @@ object ToolUIRegistry {
         ChartDisplayToolUI,
         UseSkillToolUI,
         RecentChatsToolUI,
+        SubAgentToolUI,
         ConversationSearchToolUI,
         EditFileToolUI,
         ReadFileToolUI,
