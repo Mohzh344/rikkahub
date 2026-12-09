@@ -2023,4 +2023,13 @@
     <string name="sub_agent_approval_accept">Freigeben</string>
     <string name="sub_agent_approval_reject">Ablehnen</string>
     <string name="sub_agent_approval_accept_always">Freigeben, in dieser Unterhaltung nicht mehr fragen</string>
+    <string name="sub_agent_detail_token_budget">Token-Budget pro Aufgabe</string>
+    <string name="sub_agent_detail_token_budget_desc">Die Aufgabe stoppt, sobald sie so viele Token verbraucht hat. Mit „Kein Limit“ läuft sie ohne Obergrenze.</string>
+    <string name="sub_agent_task_tokens">%1$d Token (%2$d rein / %3$d raus)</string>
+    <string name="sub_agent_task_tokens_unavailable">Token-Verbrauch: nicht verfügbar</string>
+    <string name="sub_agent_tasks_usage_title">Token-Verbrauch</string>
+    <string name="sub_agent_tasks_usage_total">Gesamt: %1$d Token</string>
+    <string name="sub_agent_task_status_token_limit">Token-Limit</string>
+    <string name="sub_agent_tool_tokens">Token</string>
+    <string name="sub_agent_tool_progress_tokens">%1$d Token</string>
 </resources>

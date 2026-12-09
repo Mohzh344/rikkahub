@@ -2025,4 +2025,13 @@
     <string name="sub_agent_approval_accept">Approve</string>
     <string name="sub_agent_approval_reject">Reject</string>
     <string name="sub_agent_approval_accept_always">Approve, don't ask again in this conversation</string>
+    <string name="sub_agent_detail_token_budget">Token budget per task</string>
+    <string name="sub_agent_detail_token_budget_desc">Stop the task once it uses this many tokens. Turn on No limit to let it run without a cap.</string>
+    <string name="sub_agent_task_tokens">%1$d tokens (%2$d in / %3$d out)</string>
+    <string name="sub_agent_task_tokens_unavailable">Token usage: not available</string>
+    <string name="sub_agent_tasks_usage_title">Token usage</string>
+    <string name="sub_agent_tasks_usage_total">Total: %1$d tokens</string>
+    <string name="sub_agent_task_status_token_limit">Token limit</string>
+    <string name="sub_agent_tool_tokens">Tokens</string>
+    <string name="sub_agent_tool_progress_tokens">%1$d tokens</string>
 </resources>

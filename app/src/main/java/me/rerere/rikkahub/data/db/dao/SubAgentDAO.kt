@@ -29,13 +29,18 @@ interface SubAgentDAO {
 
     @Query(
         "UPDATE sub_agent_task SET status = :status, finished_at = :finishedAt, step_count = :stepCount, " +
-            "reply = :reply, error = :error WHERE id = :id"
+            "prompt_tokens = :promptTokens, completion_tokens = :completionTokens, cached_tokens = :cachedTokens, " +
+            "usage_reported = :usageReported, reply = :reply, error = :error WHERE id = :id"
     )
     suspend fun finishTask(
         id: String,
         status: String,
         finishedAt: Long,
         stepCount: Int,
+        promptTokens: Int,
+        completionTokens: Int,
+        cachedTokens: Int,
+        usageReported: Boolean,
         reply: String,
         error: String?,
     )

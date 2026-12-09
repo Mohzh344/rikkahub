@@ -2027,4 +2027,13 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
     <string name="sub_agent_approval_accept">同意</string>
     <string name="sub_agent_approval_reject">拒绝</string>
     <string name="sub_agent_approval_accept_always">同意，本会话不再询问</string>
+    <string name="sub_agent_detail_token_budget">每个任务的 token 上限</string>
+    <string name="sub_agent_detail_token_budget_desc">任务用到这么多 token 就停下。打开「不限制」则不设上限。</string>
+    <string name="sub_agent_task_tokens">%1$d 个 token（输入 %2$d / 输出 %3$d）</string>
+    <string name="sub_agent_task_tokens_unavailable">token 用量：不可用</string>
+    <string name="sub_agent_tasks_usage_title">token 用量</string>
+    <string name="sub_agent_tasks_usage_total">合计：%1$d 个 token</string>
+    <string name="sub_agent_task_status_token_limit">达到 token 上限</string>
+    <string name="sub_agent_tool_tokens">token</string>
+    <string name="sub_agent_tool_progress_tokens">%1$d 个 token</string>
 </resources>

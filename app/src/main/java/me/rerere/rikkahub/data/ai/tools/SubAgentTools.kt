@@ -16,6 +16,7 @@ import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.model.ApprovalMode
 import me.rerere.rikkahub.data.model.SubAgent
 import me.rerere.rikkahub.data.model.SubAgentApprovalMode
+import me.rerere.rikkahub.data.model.SubAgentTaskStatus
 import me.rerere.rikkahub.utils.JsonInstantPretty
 import kotlin.uuid.Uuid
 
@@ -124,15 +125,21 @@ private suspend fun delegateToSubAgent(
     }
     val task = input["task"]?.jsonPrimitive?.contentOrNull.orEmpty()
     val result = runner.delegate(parsedId, conversationId, task, mainApprovalMode)
-    return if (result.isSuccess) {
-        if (result.reply.length <= SUB_AGENT_REPLY_MAX_CHARS) {
-            result.reply
-        } else {
-            result.reply.take(SUB_AGENT_REPLY_MAX_CHARS) +
-                "\n\n[truncated: the full reply is in the sub-agent tasks screen]"
-        }
+    if (!result.isSuccess && result.status != SubAgentTaskStatus.TOKEN_LIMIT) {
+        return SUB_AGENT_FAILURE_PREFIX + (result.error ?: "The sub-agent did not return a result.")
+    }
+    val body = if (result.reply.length <= SUB_AGENT_REPLY_MAX_CHARS) {
+        result.reply
     } else {
-        SUB_AGENT_FAILURE_PREFIX + (result.error ?: "The sub-agent did not return a result.")
+        result.reply.take(SUB_AGENT_REPLY_MAX_CHARS) +
+            "\n\n[truncated: the full reply is in the sub-agent tasks screen]"
+    }
+    // 到了 token 上限：把做出来的部分交给主助手，再说明为什么停在这里
+    return if (result.status == SubAgentTaskStatus.TOKEN_LIMIT) {
+        (body.ifBlank { "[the sub-agent stopped before writing a reply]" }) +
+            "\n\n[" + (result.error ?: "The sub-agent reached its token budget.") + "]"
+    } else {
+        body
     }
 }
 

@@ -14,6 +14,7 @@ import me.rerere.ai.agent.expandNotices
 import me.rerere.ai.agent.withRetry
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.core.ReasoningLevel
+import me.rerere.ai.core.TokenUsage
 import me.rerere.ai.core.Tool
 import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderManager
@@ -140,11 +141,12 @@ class ChatRequestFactory(
         takePendingParts: suspend () -> List<UIMessagePart> = { emptyList() },
         pauseAfterTools: (UIMessage) -> Boolean = { false },
         usageSource: UsageSource = UsageSource.CHAT,
+        onUsage: ((TokenUsage) -> Unit)? = null,
     ): Pair<AgentRequest, AgentHooks> {
         val request = AgentRequest(
             provider = usageRecorder.wrap(
                 providerManager.getProviderByType(turn.providerSetting),
-                UsageTag(usageSource, turn.assistant.id, turn.conversationId),
+                UsageTag(usageSource, turn.assistant.id, turn.conversationId, onUsage),
             ),
             providerSetting = turn.providerSetting,
             messages = messages,

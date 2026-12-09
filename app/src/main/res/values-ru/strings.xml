@@ -2025,4 +2025,13 @@
     <string name="sub_agent_approval_accept">Разрешить</string>
     <string name="sub_agent_approval_reject">Отклонить</string>
     <string name="sub_agent_approval_accept_always">Разрешить и больше не спрашивать в этом диалоге</string>
+    <string name="sub_agent_detail_token_budget">Лимит токенов на задачу</string>
+    <string name="sub_agent_detail_token_budget_desc">Задача остановится, когда израсходует столько токенов. Включите «Без ограничения», чтобы работать без лимита.</string>
+    <string name="sub_agent_task_tokens">%1$d токенов (%2$d вход / %3$d выход)</string>
+    <string name="sub_agent_task_tokens_unavailable">Расход токенов: недоступен</string>
+    <string name="sub_agent_tasks_usage_title">Расход токенов</string>
+    <string name="sub_agent_tasks_usage_total">Всего: %1$d токенов</string>
+    <string name="sub_agent_task_status_token_limit">Лимит токенов</string>
+    <string name="sub_agent_tool_tokens">Токены</string>
+    <string name="sub_agent_tool_progress_tokens">%1$d токенов</string>
 </resources>

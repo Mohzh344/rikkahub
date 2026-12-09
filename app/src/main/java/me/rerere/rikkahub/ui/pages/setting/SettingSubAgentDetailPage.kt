@@ -50,6 +50,7 @@ import me.rerere.rikkahub.data.ai.mcp.McpServerConfig
 import me.rerere.rikkahub.data.ai.tools.local.LocalToolOption
 import me.rerere.rikkahub.data.model.SUB_AGENT_MAX_STEPS
 import me.rerere.rikkahub.data.model.SUB_AGENT_TIMEOUT_MINUTES
+import me.rerere.rikkahub.data.model.SUB_AGENT_TOKEN_BUDGET_DEFAULT
 import me.rerere.rikkahub.data.model.SubAgent
 import me.rerere.rikkahub.data.model.SubAgentApprovalMode
 import me.rerere.rikkahub.ui.components.ai.ModelField
@@ -340,6 +341,17 @@ private fun SubAgentDetailContent(
                     onValueChange = { onUpdate(agent.copy(maxSteps = it)) },
                 )
             }
+            formItem(
+                headlineContent = { Text(stringResource(R.string.sub_agent_detail_token_budget)) },
+                supportingContent = { Text(stringResource(R.string.sub_agent_detail_token_budget_desc)) },
+            ) {
+                NumberLimitField(
+                    value = agent.maxTokensPerTask,
+                    fallback = SUB_AGENT_TOKEN_BUDGET_DEFAULT,
+                    maxDigits = 7,
+                    onValueChange = { onUpdate(agent.copy(maxTokensPerTask = it)) },
+                )
+            }
         }
 
         CardGroup(title = { Text(stringResource(R.string.sub_agent_detail_context)) }) {
@@ -407,6 +419,7 @@ internal fun LocalToolOption.titleRes(): Int = when (this) {
 private fun NumberLimitField(
     value: Int?,
     fallback: Int,
+    maxDigits: Int = 4,
     onValueChange: (Int?) -> Unit,
 ) {
     val unlimited = value == null
@@ -415,7 +428,7 @@ private fun NumberLimitField(
         OutlinedTextField(
             value = text,
             onValueChange = { input ->
-                val digits = input.filter { it.isDigit() }.take(4)
+                val digits = input.filter { it.isDigit() }.take(maxDigits)
                 text = digits
                 val parsed = digits.toIntOrNull()
                 if (parsed != null && parsed > 0) onValueChange(parsed)

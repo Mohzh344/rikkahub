@@ -36,6 +36,8 @@ data class UsageTag(
     val source: UsageSource,
     val assistantId: Uuid? = null,
     val conversationId: Uuid? = null,
+    /** 每次请求的用量记库之前先回调一次，子代理靠它累计一次任务的 token */
+    val onUsage: ((TokenUsage) -> Unit)? = null,
 )
 
 /**
@@ -53,6 +55,8 @@ class UsageRecorder(
 
     private fun record(tag: UsageTag, providerSetting: ProviderSetting, params: TextGenerationParams, usage: TokenUsage) {
         if (usage.promptTokens <= 0 && usage.completionTokens <= 0) return
+        runCatching { tag.onUsage?.invoke(usage) }
+            .onFailure { Log.w(TAG, "Usage callback failed", it) }
         val record = UsageRecordEntity(
             createdAt = System.currentTimeMillis(),
             source = tag.source.name,

@@ -7,11 +7,13 @@ import kotlinx.coroutines.flow.update
 import kotlin.time.Clock
 import kotlin.uuid.Uuid
 
-/** 正在跑的一次子代理任务：卡片靠它显示已经过去的时间和走到第几步 */
+/** 正在跑的一次子代理任务：卡片靠它显示已经过去的时间、走到第几步、用掉多少 token */
 data class SubAgentRunProgress(
     val agentId: Uuid,
     val startedAt: Long,
     val steps: Int,
+    /** 到目前为止累计的 token；提供方没返回用量时一直是 0 */
+    val tokens: Int = 0,
 )
 
 /**
@@ -38,6 +40,13 @@ class SubAgentProgress {
         _runs.update { current ->
             val run = current[agentId] ?: return@update current
             current + (agentId to run.copy(steps = maxOf(run.steps, steps)))
+        }
+    }
+
+    fun usage(agentId: Uuid, tokens: Int) {
+        _runs.update { current ->
+            val run = current[agentId] ?: return@update current
+            current + (agentId to run.copy(tokens = tokens))
         }
     }
 

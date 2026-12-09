@@ -95,6 +95,11 @@ fun SettingSubAgentTasksPage(id: String) {
                 bottom = innerPadding.calculateBottomPadding() + 16.dp,
             ),
         ) {
+            if (groups.isNotEmpty()) {
+                item(key = "usage-summary") {
+                    UsageSummary(groups = groups)
+                }
+            }
             groups.forEach { group ->
                 item(key = "conversation-${group.conversationId}") {
                     ConversationHeader(
@@ -151,6 +156,59 @@ fun SettingSubAgentTasksPage(id: String) {
             load = { conversationId -> vm.loadContext(conversationId) },
             onDismiss = { contextGroup = null },
         )
+    }
+}
+
+/** 这个子代理一共用了多少 token，按天拆开；一次都没拿到用量时说清楚是「不可用」 */
+@Composable
+private fun UsageSummary(groups: List<SubAgentTaskGroup>) {
+    val tasks = groups.flatMap { it.tasks }
+    val reported = tasks.filter { it.usageReported }
+    Card(
+        colors = CardDefaults.cardColors(containerColor = CustomColors.listItemColors.containerColor),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.sub_agent_tasks_usage_title),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = if (reported.isEmpty()) {
+                    stringResource(R.string.sub_agent_task_tokens_unavailable)
+                } else {
+                    stringResource(R.string.sub_agent_tasks_usage_total, reported.sumOf { it.totalTokens })
+                },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            reported
+                .groupBy { formatDay(it.startedAt) }
+                .toList()
+                .sortedByDescending { (_, dayTasks) -> dayTasks.maxOf { it.startedAt } }
+                .take(7)
+                .forEach { (day, dayTasks) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = day,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            text = dayTasks.sumOf { it.totalTokens }.toString(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+        }
     }
 }
 
@@ -244,6 +302,20 @@ private fun TaskItem(task: SubAgentTask) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Text(
+                text = if (task.usageReported) {
+                    stringResource(
+                        R.string.sub_agent_task_tokens,
+                        task.totalTokens,
+                        task.promptTokens,
+                        task.completionTokens,
+                    )
+                } else {
+                    stringResource(R.string.sub_agent_task_tokens_unavailable)
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -346,7 +418,11 @@ private fun SubAgentTaskStatus.labelRes(): Int = when (this) {
     SubAgentTaskStatus.COMPLETED -> R.string.sub_agent_task_status_completed
     SubAgentTaskStatus.FAILED -> R.string.sub_agent_task_status_failed
     SubAgentTaskStatus.CANCELLED -> R.string.sub_agent_task_status_cancelled
+    SubAgentTaskStatus.TOKEN_LIMIT -> R.string.sub_agent_task_status_token_limit
 }
 
 private fun formatTime(millis: Long): String =
     SimpleDateFormat("MMM d, HH:mm", Locale.getDefault()).format(Date(millis))
+
+private fun formatDay(millis: Long): String =
+    SimpleDateFormat("MMM d", Locale.getDefault()).format(Date(millis))

@@ -35,6 +35,8 @@ data class SubAgent(
     val timeoutMinutes: Int? = SUB_AGENT_TIMEOUT_MINUTES,
     /** 一次任务最多请求模型的次数，null 表示不限制 */
     val maxSteps: Int? = SUB_AGENT_MAX_STEPS,
+    /** 一次任务最多用多少 token（输入+输出），null 表示不限制 */
+    val maxTokensPerTask: Int? = null,
     /** 是否在同一个对话里保留与这个子代理的上下文 */
     val keepContext: Boolean = true,
     /** 审批方式：一次任务一次批准（默认）、跟随主助手、或者不打扰 */
@@ -48,6 +50,9 @@ const val SUB_AGENT_MAX_STEPS = 24
 
 /** 子代理一次任务的默认时长上限（分钟），超时按失败返回给主助手 */
 const val SUB_AGENT_TIMEOUT_MINUTES = 5
+
+/** 打开「限 token」时填进输入框的默认上限，用户可改 */
+const val SUB_AGENT_TOKEN_BUDGET_DEFAULT = 50_000
 
 /** 保留上下文时最多带上的历史字符数，超出后从最早的消息开始丢 */
 const val SUB_AGENT_CONTEXT_MAX_CHARS = 24_000

@@ -19,6 +19,7 @@ import kotlinx.coroutines.withTimeout
 import me.rerere.ai.agent.AgentEvent
 import me.rerere.ai.agent.AgentFinishReason
 import me.rerere.ai.agent.runAgent
+import me.rerere.ai.core.TokenUsage
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessage
@@ -52,6 +53,43 @@ data class SubAgentRunResult(
 ) {
     val isSuccess: Boolean get() = status == SubAgentTaskStatus.COMPLETED
 }
+
+/** 一次任务累计的 token；[reported] 为 false 表示提供方一直没返回用量 */
+class SubAgentUsageCounter {
+    var promptTokens: Int = 0
+        private set
+    var completionTokens: Int = 0
+        private set
+    var cachedTokens: Int = 0
+        private set
+    var reported: Boolean = false
+        private set
+
+    val total: Int get() = promptTokens + completionTokens
+
+    fun add(usage: TokenUsage) {
+        reported = true
+        promptTokens += usage.promptTokens
+        completionTokens += usage.completionTokens
+        cachedTokens += usage.cachedTokens
+    }
+}
+
+/**
+ * 这次的累计用量是不是到了上限。
+ *
+ * 上限为空表示「不限制」，永远不停；到了或者超过都算到了。
+ */
+fun exceedsTokenBudget(agent: SubAgent, usedTokens: Int): Boolean {
+    val limit = agent.maxTokensPerTask ?: return false
+    return usedTokens >= limit
+}
+
+/** 任务用完了 token 上限，跑着的循环靠它停下来 */
+class SubAgentTokenBudgetExceeded(
+    val used: Int,
+    val limit: Int,
+) : Exception("Token budget reached: $used of $limit tokens.")
 
 /**
  * 子代理的执行器。
@@ -110,15 +148,24 @@ class SubAgentRunner(
     ): SubAgentRunResult {
         val taskId = repository.startTask(agent.id, conversationId, task)
         progress.start(agent.id)
+        val usage = SubAgentUsageCounter()
         val history = ArrayList<UIMessage>()
         var finalMessage: UIMessage? = null
         var finishReason: AgentFinishReason? = null
 
         try {
             val model = settings.findModelById(agent.modelId, fallback = settings.chatModelId)
-                ?: return fail(taskId, "The model selected for sub-agent \"${agent.name}\" no longer exists.")
+                ?: return fail(
+                    taskId = taskId,
+                    reason = "The model selected for sub-agent \"${agent.name}\" no longer exists.",
+                    usage = usage,
+                )
             val provider = model.findProvider(settings.providers)
-                ?: return fail(taskId, "The provider of sub-agent \"${agent.name}\" was removed.")
+                ?: return fail(
+                    taskId = taskId,
+                    reason = "The provider of sub-agent \"${agent.name}\" was removed.",
+                    usage = usage,
+                )
             val assistant = agent.toAssistant()
             val tools = applySubAgentApproval(
                 tools = chatToolFactory.createTools(
@@ -153,6 +200,7 @@ class SubAgentRunner(
                 messages = history.toList(),
                 processingStatus = MutableStateFlow(null),
                 usageSource = UsageSource.SUB_AGENT,
+                onUsage = usage::add,
             )
             val maxSteps = agent.maxSteps ?: Int.MAX_VALUE
             val execute: suspend () -> Unit = {
@@ -163,12 +211,14 @@ class SubAgentRunner(
                             is AgentEvent.MessageUpdated -> {
                                 finalMessage = event.message
                                 progress.step(agent.id, event.message.stepCount ?: 0)
+                                trackUsage(agent, usage)
                             }
 
                             is AgentEvent.Finished -> {
                                 finalMessage = event.message
                                 finishReason = event.reason
                                 progress.step(agent.id, event.message.stepCount ?: 0)
+                                trackUsage(agent, usage)
                             }
 
                             is AgentEvent.Retrying -> Unit
@@ -187,6 +237,29 @@ class SubAgentRunner(
                 taskId = taskId,
                 reason = "Sub-agent \"${agent.name}\" timed out after ${agent.timeoutMinutes} minutes.",
                 message = finalMessage,
+                usage = usage,
+            )
+        } catch (e: SubAgentTokenBudgetExceeded) {
+            // 到了 token 上限：带着已经做出来的部分停下，主助手拿到的是「做到哪了」
+            val reply = finalMessage?.toText()?.trim().orEmpty()
+            withContext(NonCancellable) {
+                persistContext(agent, conversationId, history, finalMessage)
+                repository.finishTask(
+                    taskId = taskId,
+                    status = SubAgentTaskStatus.TOKEN_LIMIT,
+                    stepCount = finalMessage?.stepCount ?: 0,
+                    reply = reply,
+                    error = budgetMessage(agent, e),
+                    promptTokens = usage.promptTokens,
+                    completionTokens = usage.completionTokens,
+                    cachedTokens = usage.cachedTokens,
+                    usageReported = usage.reported,
+                )
+            }
+            return SubAgentRunResult(
+                status = SubAgentTaskStatus.TOKEN_LIMIT,
+                reply = reply,
+                error = budgetMessage(agent, e),
             )
         } catch (e: CancellationException) {
             // 主对话被取消：把已经跑出来的部分留下来，再把取消继续抛出去
@@ -198,12 +271,21 @@ class SubAgentRunner(
                     stepCount = finalMessage?.stepCount ?: 0,
                     reply = finalMessage?.toText()?.trim().orEmpty(),
                     error = null,
+                    promptTokens = usage.promptTokens,
+                    completionTokens = usage.completionTokens,
+                    cachedTokens = usage.cachedTokens,
+                    usageReported = usage.reported,
                 )
             }
             throw e
         } catch (e: Exception) {
             Log.w(TAG, "Sub-agent ${agent.id} failed", e)
-            return fail(taskId, e.message ?: e.javaClass.simpleName, finalMessage)
+            return fail(
+                taskId = taskId,
+                reason = e.message ?: e.javaClass.simpleName,
+                message = finalMessage,
+                usage = usage,
+            )
         } finally {
             progress.finish(agent.id)
         }
@@ -228,6 +310,10 @@ class SubAgentRunner(
             stepCount = message?.stepCount ?: 0,
             reply = reply,
             error = error,
+            promptTokens = usage.promptTokens,
+            completionTokens = usage.completionTokens,
+            cachedTokens = usage.cachedTokens,
+            usageReported = usage.reported,
         )
         return SubAgentRunResult(status = status, reply = reply, error = error)
     }
@@ -236,6 +322,7 @@ class SubAgentRunner(
         taskId: Uuid,
         reason: String,
         message: UIMessage? = null,
+        usage: SubAgentUsageCounter = SubAgentUsageCounter(),
     ): SubAgentRunResult {
         repository.finishTask(
             taskId = taskId,
@@ -243,9 +330,25 @@ class SubAgentRunner(
             stepCount = message?.stepCount ?: 0,
             reply = message?.toText()?.trim().orEmpty(),
             error = reason,
+            promptTokens = usage.promptTokens,
+            completionTokens = usage.completionTokens,
+            cachedTokens = usage.cachedTokens,
+            usageReported = usage.reported,
         )
         return SubAgentRunResult(status = SubAgentTaskStatus.FAILED, reply = "", error = reason)
     }
+
+    /** 把累计用量推给卡片，顺便看看是不是该停下来了 */
+    private fun trackUsage(agent: SubAgent, usage: SubAgentUsageCounter) {
+        progress.usage(agent.id, usage.total)
+        if (exceedsTokenBudget(agent, usage.total)) {
+            throw SubAgentTokenBudgetExceeded(usage.total, agent.maxTokensPerTask ?: 0)
+        }
+    }
+
+    private fun budgetMessage(agent: SubAgent, e: SubAgentTokenBudgetExceeded): String =
+        "Sub-agent \"${agent.name}\" reached its token budget (${e.used} of ${e.limit} tokens) " +
+            "and stopped early. The reply above is what it finished before stopping."
 
     /** 关掉「保留上下文」的子代理不写上下文；开着的把这一轮的任务和回复接在后面 */
     private suspend fun persistContext(

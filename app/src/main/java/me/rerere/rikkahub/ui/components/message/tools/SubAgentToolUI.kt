@@ -29,6 +29,8 @@ import me.rerere.rikkahub.data.ai.tools.SUB_AGENT_FAILURE_PREFIX
 import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.model.SubAgent
+import me.rerere.rikkahub.data.model.SubAgentTask
+import me.rerere.rikkahub.data.repository.SubAgentRepository
 import me.rerere.rikkahub.ui.pages.setting.titleRes
 import me.rerere.rikkahub.ui.modifier.shimmer
 import me.rerere.ui.components.FormItem
@@ -105,6 +107,14 @@ object SubAgentToolUI : ToolUIRenderer {
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.primary,
         )
+        val tokens = run?.tokens ?: 0
+        if (tokens > 0) {
+            Text(
+                text = stringResource(R.string.sub_agent_tool_progress_tokens, tokens),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
     }
 
     private fun formatElapsed(seconds: Long): String {
@@ -156,6 +166,36 @@ object SubAgentToolUI : ToolUIRenderer {
             FormItem(label = { Text(stringResource(R.string.sub_agent_tool_reply)) }) {
                 Text(
                     text = replyText(context).ifBlank { "—" },
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            val repository: SubAgentRepository = koinInject()
+            val conversationId = context.conversationId
+            val agentId = context.arguments.getStringContent("agent_id")
+                ?.let { runCatching { Uuid.parse(it) }.getOrNull() }
+            val task by produceState<SubAgentTask?>(null, agentId, conversationId) {
+                value = if (agentId != null && conversationId != null) {
+                    runCatching {
+                        repository.tasksOfConversation(agentId, conversationId).lastOrNull()
+                    }.getOrNull()
+                } else {
+                    null
+                }
+            }
+            val currentTask = task
+            FormItem(label = { Text(stringResource(R.string.sub_agent_tool_tokens)) }) {
+                Text(
+                    text = when {
+                        currentTask == null -> "—"
+                        currentTask.usageReported -> stringResource(
+                            R.string.sub_agent_task_tokens,
+                            currentTask.totalTokens,
+                            currentTask.promptTokens,
+                            currentTask.completionTokens,
+                        )
+
+                        else -> stringResource(R.string.sub_agent_task_tokens_unavailable)
+                    },
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

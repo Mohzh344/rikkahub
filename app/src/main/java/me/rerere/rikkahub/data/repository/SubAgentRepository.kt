@@ -55,6 +55,10 @@ class SubAgentRepository(
         stepCount: Int,
         reply: String,
         error: String?,
+        promptTokens: Int = 0,
+        completionTokens: Int = 0,
+        cachedTokens: Int = 0,
+        usageReported: Boolean = false,
         finishedAt: Long = Clock.System.now().toEpochMilliseconds(),
     ) {
         dao.finishTask(
@@ -62,6 +66,10 @@ class SubAgentRepository(
             status = status.name,
             finishedAt = finishedAt,
             stepCount = stepCount,
+            promptTokens = promptTokens,
+            completionTokens = completionTokens,
+            cachedTokens = cachedTokens,
+            usageReported = usageReported,
             reply = reply,
             error = error,
         )
@@ -112,6 +120,10 @@ private fun SubAgentTaskEntity.toModel(): SubAgentTask? {
         startedAt = startedAt,
         finishedAt = finishedAt,
         stepCount = stepCount,
+        promptTokens = promptTokens,
+        completionTokens = completionTokens,
+        cachedTokens = cachedTokens,
+        usageReported = usageReported,
         reply = reply,
         error = error,
     )

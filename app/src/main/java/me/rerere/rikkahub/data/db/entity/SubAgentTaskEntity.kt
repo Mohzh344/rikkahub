@@ -46,6 +46,18 @@ data class SubAgentTaskEntity(
     val finishedAt: Long? = null,
     @ColumnInfo("step_count")
     val stepCount: Int = 0,
+    /** 输入 token，提供方没返回用量时是 0 */
+    @ColumnInfo("prompt_tokens")
+    val promptTokens: Int = 0,
+    /** 输出 token */
+    @ColumnInfo("completion_tokens")
+    val completionTokens: Int = 0,
+    /** 命中缓存的输入 token */
+    @ColumnInfo("cached_tokens")
+    val cachedTokens: Int = 0,
+    /** 提供方有没有返回 token 用量 */
+    @ColumnInfo("usage_reported")
+    val usageReported: Boolean = false,
     /** 子代理最后一条回复的正文 */
     @ColumnInfo("reply")
     val reply: String = "",

@@ -2023,4 +2023,13 @@
     <string name="sub_agent_approval_accept">موافق</string>
     <string name="sub_agent_approval_reject">رفض</string>
     <string name="sub_agent_approval_accept_always">موافق، وما تسولنيش مرة أخرى فهاد المحادثة</string>
+    <string name="sub_agent_detail_token_budget">سقف التوكنات لكل مهمة</string>
+    <string name="sub_agent_detail_token_budget_desc">المهمة كتوقف ملي توصل لهاد العدد من التوكنات. فعّل «بلا حد» باش تخدم بلا سقف.</string>
+    <string name="sub_agent_task_tokens">%1$d توكن (%2$d دخل / %3$d خرج)</string>
+    <string name="sub_agent_task_tokens_unavailable">استهلاك التوكنات: غير متوفر</string>
+    <string name="sub_agent_tasks_usage_title">استهلاك التوكنات</string>
+    <string name="sub_agent_tasks_usage_total">المجموع: %1$d توكن</string>
+    <string name="sub_agent_task_status_token_limit">سقف التوكنات</string>
+    <string name="sub_agent_tool_tokens">التوكنات</string>
+    <string name="sub_agent_tool_progress_tokens">%1$d توكن</string>
 </resources>

@@ -33,6 +33,7 @@ import me.rerere.rikkahub.ui.components.richtext.ZoomableAsyncImage
 import me.rerere.rikkahub.utils.JsonInstant
 import me.rerere.rikkahub.utils.JsonInstantPretty
 import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
+import kotlin.uuid.Uuid
 import me.rerere.ui.components.FormItem
 
 /**
@@ -48,6 +49,8 @@ data class ToolUIContext(
     val loading: Boolean,
     /** 发起该工具调用的助手, 拿不到时为 null */
     val assistant: Assistant? = null,
+    /** 这次工具调用所在的对话, 拿不到时为 null */
+    val conversationId: Uuid? = null,
 )
 
 /**

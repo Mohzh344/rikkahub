@@ -2025,4 +2025,13 @@ mDNSアドレス: .localホスト名を使用し、IPを知らなくても同じ
     <string name="sub_agent_approval_accept">承認</string>
     <string name="sub_agent_approval_reject">拒否</string>
     <string name="sub_agent_approval_accept_always">承認して、この会話ではもう聞かない</string>
+    <string name="sub_agent_detail_token_budget">タスクごとのトークン上限</string>
+    <string name="sub_agent_detail_token_budget_desc">このトークン数に達するとタスクを停止します。「上限なし」をオンにすると制限なく実行します。</string>
+    <string name="sub_agent_task_tokens">%1$d トークン（入力 %2$d / 出力 %3$d）</string>
+    <string name="sub_agent_task_tokens_unavailable">トークン使用量：取得できません</string>
+    <string name="sub_agent_tasks_usage_title">トークン使用量</string>
+    <string name="sub_agent_tasks_usage_total">合計：%1$d トークン</string>
+    <string name="sub_agent_task_status_token_limit">トークン上限</string>
+    <string name="sub_agent_tool_tokens">トークン</string>
+    <string name="sub_agent_tool_progress_tokens">%1$d トークン</string>
 </resources>
