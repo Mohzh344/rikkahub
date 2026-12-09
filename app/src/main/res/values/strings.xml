@@ -2001,4 +2001,12 @@
     <string name="sub_agent_detail_max_steps_desc">How many times the sub-agent may call the model in one task.</string>
     <string name="sub_agent_detail_unlimited">No limit</string>
     <string name="sub_agent_tool_progress">Running · %1$s · step %2$d</string>
+    <string name="assistant_page_approval_mode">Approval mode</string>
+    <string name="assistant_page_approval_mode_desc">When the assistant has to ask before it acts.</string>
+    <string name="approval_mode_never">Act without asking</string>
+    <string name="approval_mode_never_desc">Everything runs straight away. Only what you asked for.</string>
+    <string name="approval_mode_smart">Ask only when it matters</string>
+    <string name="approval_mode_smart_desc">Tools run without asking. The assistant asks first for deleting, sending, spending or anything irreversible.</string>
+    <string name="approval_mode_always">Ask for everything</string>
+    <string name="approval_mode_always_desc">Every tool call waits for your approval.</string>
 </resources>

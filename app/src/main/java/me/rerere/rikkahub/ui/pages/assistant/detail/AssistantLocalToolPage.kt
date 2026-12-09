@@ -3,16 +3,20 @@ package me.rerere.rikkahub.ui.pages.assistant.detail
 import android.Manifest
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -44,6 +48,7 @@ import me.rerere.rikkahub.R
 import me.rerere.rikkahub.Screen
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.ai.tools.local.LocalToolOption
+import me.rerere.rikkahub.data.model.ApprovalMode
 import me.rerere.rikkahub.data.model.Assistant
 import me.rerere.rikkahub.phoneuse.PhoneUseManager
 import me.rerere.rikkahub.phoneuse.isPhoneUseCheckedInSystem
@@ -52,6 +57,7 @@ import me.rerere.rikkahub.ui.components.nav.BackButton
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
 import me.rerere.rikkahub.ui.components.ui.CardGroupScope
+import me.rerere.rikkahub.ui.components.ui.formItem
 import me.rerere.rikkahub.ui.components.ui.permission.PermissionInfo
 import me.rerere.rikkahub.ui.components.ui.permission.PermissionManager
 import me.rerere.rikkahub.ui.components.ui.permission.rememberPermissionState
@@ -231,6 +237,30 @@ private fun AssistantLocalToolContent(
             .padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        CardGroup(title = { Text(stringResource(R.string.assistant_page_approval_mode)) }) {
+            formItem(
+                headlineContent = { Text(stringResource(R.string.assistant_page_approval_mode_desc)) },
+            ) {
+                ApprovalModeRow(
+                    label = stringResource(R.string.approval_mode_never),
+                    description = stringResource(R.string.approval_mode_never_desc),
+                    selected = assistant.approvalMode == ApprovalMode.NEVER,
+                    onClick = { onUpdate(assistant.copy(approvalMode = ApprovalMode.NEVER)) },
+                )
+                ApprovalModeRow(
+                    label = stringResource(R.string.approval_mode_smart),
+                    description = stringResource(R.string.approval_mode_smart_desc),
+                    selected = assistant.approvalMode == ApprovalMode.SMART,
+                    onClick = { onUpdate(assistant.copy(approvalMode = ApprovalMode.SMART)) },
+                )
+                ApprovalModeRow(
+                    label = stringResource(R.string.approval_mode_always),
+                    description = stringResource(R.string.approval_mode_always_desc),
+                    selected = assistant.approvalMode == ApprovalMode.ALWAYS,
+                    onClick = { onUpdate(assistant.copy(approvalMode = ApprovalMode.ALWAYS)) },
+                )
+            }
+        }
         CardGroup {
             switchItem(
                 checked = assistant.enableSubAgents,
@@ -314,6 +344,34 @@ private fun AssistantLocalToolContent(
                     },
                 )
             }
+        }
+    }
+}
+
+/** 审批方式的一行：单选按钮、名字和一句说明 */
+@Composable
+private fun ApprovalModeRow(
+    label: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 6.dp),
+    ) {
+        RadioButton(selected = selected, onClick = onClick)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(text = label, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

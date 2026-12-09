@@ -53,6 +53,7 @@ data class Assistant(
     val timeReminderIntervalMinutes: Int = 60, // 时间提醒间隔（分钟，至少 1 分钟）
     val allowConversationSystemPrompt: Boolean = false, // 允许对话单独重写 system prompt
     val enableSubAgents: Boolean = false, // 允许这个助手把任务委派给子代理（默认关闭）
+    val approvalMode: ApprovalMode = ApprovalMode.ALWAYS, // 工具审批方式，老数据保持「每个都问」
 )
 
 @Serializable

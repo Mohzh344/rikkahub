@@ -1999,4 +1999,12 @@
     <string name="sub_agent_detail_max_steps_desc">شحال من مرة يقدر الوكيل الفرعي يعيّط على النموذج فمهمة واحدة.</string>
     <string name="sub_agent_detail_unlimited">بلا حد</string>
     <string name="sub_agent_tool_progress">كيخدم · %1$s · الخطوة %2$d</string>
+    <string name="assistant_page_approval_mode">وضع الموافقة</string>
+    <string name="assistant_page_approval_mode_desc">امتى خاص المساعد يسولك قبل ما يدير شي حاجة.</string>
+    <string name="approval_mode_never">تنفيذ بلا موافقة</string>
+    <string name="approval_mode_never_desc">كلشي كيتنفذ دغيا. غير اللي طلبتي.</string>
+    <string name="approval_mode_smart">يسأل فالضروري فقط</string>
+    <string name="approval_mode_smart_desc">الأدوات كتخدم بلا سؤال. المساعد كيسول قبل الحذف، الإرسال، الصرف، وأي حاجة ما كتترجعش.</string>
+    <string name="approval_mode_always">يسأل على كل شيء</string>
+    <string name="approval_mode_always_desc">كل استدعاء أداة كيتسنى موافقتك.</string>
 </resources>
