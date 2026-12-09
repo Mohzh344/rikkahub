@@ -138,6 +138,7 @@ class SettingsStore internal constructor(
         val SELECT_ASSISTANT = stringPreferencesKey("select_assistant")
         val ASSISTANTS = stringPreferencesKey("assistants")
         val ASSISTANT_TAGS = stringPreferencesKey("assistant_tags")
+        val SUB_AGENTS = stringPreferencesKey("sub_agents")
 
         // 搜索
         val SEARCH_SERVICES = stringPreferencesKey("search_services")

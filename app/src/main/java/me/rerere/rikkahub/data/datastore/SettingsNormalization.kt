@@ -84,6 +84,14 @@ internal fun Settings.withoutInvalidReferences(): Settings {
                 }.toSet()
             )
         },
+        subAgents = settings.subAgents.distinctBy { it.id }.map { agent ->
+            agent.copy(
+                // 过滤掉不存在的 MCP 服务器 ID
+                mcpServers = agent.mcpServers.filter { serverId ->
+                    serverId in validMcpServerIds
+                }.toSet(),
+            )
+        },
         ttsProviders = settings.ttsProviders.distinctBy { it.id },
         asrProviders = asrProviders,
         selectedASRProviderId = settings.selectedASRProviderId
