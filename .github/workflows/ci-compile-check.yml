@@ -87,4 +87,4 @@ jobs:
           ./gradlew :app:assembleGithubDebug --stacktrace
 
       - name: Unit tests
-        run: ./gradlew :app:testGithubReleaseUnitTest
+        run: ./gradlew :app:testGithubDebugUnitTest
