@@ -2007,4 +2007,15 @@
     <string name="approval_mode_smart_desc">الأدوات كتخدم بلا سؤال. المساعد كيسول قبل الحذف، الإرسال، الصرف، وأي حاجة ما كتترجعش.</string>
     <string name="approval_mode_always">يسأل على كل شيء</string>
     <string name="approval_mode_always_desc">كل استدعاء أداة كيتسنى موافقتك.</string>
+    <string name="sub_agent_detail_approval">الموافقة</string>
+    <string name="sub_agent_detail_approval_desc">امتى خاص هذا الوكيل الفرعي يتسنى موافقتك.</string>
+    <string name="sub_agent_detail_approval_once">موافقة واحدة للمهمة</string>
+    <string name="sub_agent_detail_approval_once_desc">كتوافق على المهمة مرة وحدة، ومن بعد كتخدم بأدواتها المسموحة بلا ما تعاود تسولك.</string>
+    <string name="sub_agent_detail_approval_follow">يتبع وضع المساعد الرئيسي</string>
+    <string name="sub_agent_detail_approval_follow_desc">كياخد وضع الموافقة ديال المساعد اللي أسند ليه المهمة.</string>
+    <string name="sub_agent_detail_approval_never">بلا موافقة</string>
+    <string name="sub_agent_detail_approval_never_desc">كيخدم دغيا، بلا حتى بطاقة مهمة.</string>
+    <string name="sub_agent_tool_allowed_tools">الأدوات المسموحة</string>
+    <string name="sub_agent_tool_allowed_mcp">خوادم MCP</string>
+    <string name="sub_agent_detail_no_tools">ما كايناش أدوات مدمجة</string>
 </resources>

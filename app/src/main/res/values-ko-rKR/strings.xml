@@ -2009,4 +2009,15 @@ mDNS 주소: .local 호스트네임을 사용하며, IP를 몰라도 같은 네�
     <string name="approval_mode_smart_desc">도구는 묻지 않고 실행됩니다. 삭제, 전송, 결제, 되돌릴 수 없는 작업 전에는 먼저 묻습니다.</string>
     <string name="approval_mode_always">모두 묻기</string>
     <string name="approval_mode_always_desc">모든 도구 호출이 승인을 기다립니다.</string>
+    <string name="sub_agent_detail_approval">승인</string>
+    <string name="sub_agent_detail_approval_desc">이 하위 에이전트가 언제 기다려야 하는지.</string>
+    <string name="sub_agent_detail_approval_once">작업마다 한 번 승인</string>
+    <string name="sub_agent_detail_approval_once_desc">작업을 한 번 승인하면 허용된 도구로 끝까지 실행하고 다시 묻지 않습니다.</string>
+    <string name="sub_agent_detail_approval_follow">메인 어시스턴트 따르기</string>
+    <string name="sub_agent_detail_approval_follow_desc">작업을 넘긴 어시스턴트의 승인 모드를 사용합니다.</string>
+    <string name="sub_agent_detail_approval_never">승인 없음</string>
+    <string name="sub_agent_detail_approval_never_desc">작업 카드도 없이 바로 실행합니다.</string>
+    <string name="sub_agent_tool_allowed_tools">허용된 도구</string>
+    <string name="sub_agent_tool_allowed_mcp">MCP 서버</string>
+    <string name="sub_agent_detail_no_tools">내장 도구 없음</string>
 </resources>

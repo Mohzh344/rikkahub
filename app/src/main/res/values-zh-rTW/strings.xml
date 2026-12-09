@@ -2007,4 +2007,15 @@
     <string name="approval_mode_smart_desc">工具直接執行。刪除、傳送、花錢或任何不可復原的操作，助手會先問。</string>
     <string name="approval_mode_always">全部都要詢問</string>
     <string name="approval_mode_always_desc">每次工具呼叫都要等你批准。</string>
+    <string name="sub_agent_detail_approval">審批</string>
+    <string name="sub_agent_detail_approval_desc">這個子代理什麼時候需要等你。</string>
+    <string name="sub_agent_detail_approval_once">每個任務審批一次</string>
+    <string name="sub_agent_detail_approval_once_desc">你審批任務一次，之後它用允許的工具執行，不再詢問。</string>
+    <string name="sub_agent_detail_approval_follow">跟隨主助手</string>
+    <string name="sub_agent_detail_approval_follow_desc">使用派發任務的那個助手的審批方式。</string>
+    <string name="sub_agent_detail_approval_never">不審批</string>
+    <string name="sub_agent_detail_approval_never_desc">直接執行，連任務卡片都不出現。</string>
+    <string name="sub_agent_tool_allowed_tools">允許的工具</string>
+    <string name="sub_agent_tool_allowed_mcp">MCP 伺服器</string>
+    <string name="sub_agent_detail_no_tools">沒有內建工具</string>
 </resources>

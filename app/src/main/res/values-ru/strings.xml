@@ -2009,4 +2009,15 @@
     <string name="approval_mode_smart_desc">Инструменты работают без вопросов. Перед удалением, отправкой, тратами и необратимыми действиями ассистент спросит.</string>
     <string name="approval_mode_always">Спрашивать обо всём</string>
     <string name="approval_mode_always_desc">Каждый вызов инструмента ждёт вашего подтверждения.</string>
+    <string name="sub_agent_detail_approval">Подтверждение</string>
+    <string name="sub_agent_detail_approval_desc">Когда этот субагент должен ждать вас.</string>
+    <string name="sub_agent_detail_approval_once">Одно подтверждение на задачу</string>
+    <string name="sub_agent_detail_approval_once_desc">Вы подтверждаете задачу один раз, дальше она выполняется своими инструментами без вопросов.</string>
+    <string name="sub_agent_detail_approval_follow">Как у главного ассистента</string>
+    <string name="sub_agent_detail_approval_follow_desc">Берёт режим подтверждений того ассистента, который передал задачу.</string>
+    <string name="sub_agent_detail_approval_never">Без подтверждений</string>
+    <string name="sub_agent_detail_approval_never_desc">Выполняется сразу, даже без карточки задачи.</string>
+    <string name="sub_agent_tool_allowed_tools">Разрешённые инструменты</string>
+    <string name="sub_agent_tool_allowed_mcp">Серверы MCP</string>
+    <string name="sub_agent_detail_no_tools">Встроенных инструментов нет</string>
 </resources>

@@ -2009,4 +2009,15 @@
     <string name="approval_mode_smart_desc">Tools run without asking. The assistant asks first for deleting, sending, spending or anything irreversible.</string>
     <string name="approval_mode_always">Ask for everything</string>
     <string name="approval_mode_always_desc">Every tool call waits for your approval.</string>
+    <string name="sub_agent_detail_approval">Approval</string>
+    <string name="sub_agent_detail_approval_desc">When this sub-agent has to wait for you.</string>
+    <string name="sub_agent_detail_approval_once">One approval per task</string>
+    <string name="sub_agent_detail_approval_once_desc">You approve the task once, then it runs with its allowed tools without asking again.</string>
+    <string name="sub_agent_detail_approval_follow">Follow the main assistant</string>
+    <string name="sub_agent_detail_approval_follow_desc">Uses the approval mode of the assistant that handed over the task.</string>
+    <string name="sub_agent_detail_approval_never">No approval</string>
+    <string name="sub_agent_detail_approval_never_desc">Runs straight away, without even a task card.</string>
+    <string name="sub_agent_tool_allowed_tools">Allowed tools</string>
+    <string name="sub_agent_tool_allowed_mcp">MCP servers</string>
+    <string name="sub_agent_detail_no_tools">No built-in tools</string>
 </resources>

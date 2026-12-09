@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -49,6 +51,7 @@ import me.rerere.rikkahub.data.ai.tools.local.LocalToolOption
 import me.rerere.rikkahub.data.model.SUB_AGENT_MAX_STEPS
 import me.rerere.rikkahub.data.model.SUB_AGENT_TIMEOUT_MINUTES
 import me.rerere.rikkahub.data.model.SubAgent
+import me.rerere.rikkahub.data.model.SubAgentApprovalMode
 import me.rerere.rikkahub.ui.components.ai.ModelField
 import me.rerere.rikkahub.ui.components.ai.ModelListSheet
 import me.rerere.rikkahub.ui.components.ai.rememberModelListState
@@ -291,6 +294,31 @@ private fun SubAgentDetailContent(
             }
         }
 
+        CardGroup(title = { Text(stringResource(R.string.sub_agent_detail_approval)) }) {
+            formItem(
+                headlineContent = { Text(stringResource(R.string.sub_agent_detail_approval_desc)) },
+            ) {
+                ApprovalModeRow(
+                    label = stringResource(R.string.sub_agent_detail_approval_once),
+                    description = stringResource(R.string.sub_agent_detail_approval_once_desc),
+                    selected = agent.approvalMode == SubAgentApprovalMode.ONCE,
+                    onClick = { onUpdate(agent.copy(approvalMode = SubAgentApprovalMode.ONCE)) },
+                )
+                ApprovalModeRow(
+                    label = stringResource(R.string.sub_agent_detail_approval_follow),
+                    description = stringResource(R.string.sub_agent_detail_approval_follow_desc),
+                    selected = agent.approvalMode == SubAgentApprovalMode.FOLLOW,
+                    onClick = { onUpdate(agent.copy(approvalMode = SubAgentApprovalMode.FOLLOW)) },
+                )
+                ApprovalModeRow(
+                    label = stringResource(R.string.sub_agent_detail_approval_never),
+                    description = stringResource(R.string.sub_agent_detail_approval_never_desc),
+                    selected = agent.approvalMode == SubAgentApprovalMode.NEVER,
+                    onClick = { onUpdate(agent.copy(approvalMode = SubAgentApprovalMode.NEVER)) },
+                )
+            }
+        }
+
         CardGroup(title = { Text(stringResource(R.string.sub_agent_detail_limits)) }) {
             formItem(
                 headlineContent = { Text(stringResource(R.string.sub_agent_detail_timeout)) },
@@ -359,7 +387,7 @@ private val LOCAL_TOOL_OPTIONS = listOf(
 )
 
 @StringRes
-private fun LocalToolOption.titleRes(): Int = when (this) {
+internal fun LocalToolOption.titleRes(): Int = when (this) {
     LocalToolOption.JavascriptEngine -> R.string.assistant_page_local_tools_javascript_engine_title
     LocalToolOption.TimeInfo -> R.string.assistant_page_local_tools_time_info_title
     LocalToolOption.Clipboard -> R.string.assistant_page_local_tools_clipboard_title
@@ -414,6 +442,34 @@ private fun NumberLimitField(
             Text(
                 text = stringResource(R.string.sub_agent_detail_unlimited),
                 style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+/** 子代理审批方式的一行 */
+@Composable
+private fun ApprovalModeRow(
+    label: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 6.dp),
+    ) {
+        RadioButton(selected = selected, onClick = onClick)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(text = label, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

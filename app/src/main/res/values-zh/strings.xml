@@ -2011,4 +2011,15 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
     <string name="approval_mode_smart_desc">工具直接运行。删除、发送、花钱或任何不可撤销的操作，助手会先问。</string>
     <string name="approval_mode_always">全部都要询问</string>
     <string name="approval_mode_always_desc">每次工具调用都要等你批准。</string>
+    <string name="sub_agent_detail_approval">审批</string>
+    <string name="sub_agent_detail_approval_desc">这个子代理什么时候需要等你。</string>
+    <string name="sub_agent_detail_approval_once">每个任务审批一次</string>
+    <string name="sub_agent_detail_approval_once_desc">你审批任务一次，之后它用允许的工具执行，不再询问。</string>
+    <string name="sub_agent_detail_approval_follow">跟随主助手</string>
+    <string name="sub_agent_detail_approval_follow_desc">使用派发任务的那个助手的审批方式。</string>
+    <string name="sub_agent_detail_approval_never">不审批</string>
+    <string name="sub_agent_detail_approval_never_desc">直接执行，连任务卡片都不出现。</string>
+    <string name="sub_agent_tool_allowed_tools">允许的工具</string>
+    <string name="sub_agent_tool_allowed_mcp">MCP 服务器</string>
+    <string name="sub_agent_detail_no_tools">没有内置工具</string>
 </resources>

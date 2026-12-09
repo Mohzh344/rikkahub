@@ -28,6 +28,7 @@ import me.rerere.rikkahub.data.ai.tools.SUB_AGENT_FAILURE_PREFIX
 import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.model.SubAgent
+import me.rerere.rikkahub.ui.pages.setting.titleRes
 import me.rerere.rikkahub.ui.modifier.shimmer
 import me.rerere.ui.components.FormItem
 import kotlinx.coroutines.delay
@@ -128,6 +129,25 @@ object SubAgentToolUI : ToolUIRenderer {
                 text = stringResource(R.string.sub_agent_tool_title, name),
                 style = MaterialTheme.typography.headlineSmall,
             )
+            val agent = subAgentOf(context, settings)
+            if (agent != null) {
+                FormItem(label = { Text(stringResource(R.string.sub_agent_tool_allowed_tools)) }) {
+                    Text(
+                        text = if (agent.localTools.isEmpty()) {
+                            stringResource(R.string.sub_agent_detail_no_tools)
+                        } else {
+                            agent.localTools.joinToString(", ") { stringResource(it.titleRes()) }
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                FormItem(label = { Text(stringResource(R.string.sub_agent_tool_allowed_mcp)) }) {
+                    Text(
+                        text = agent.mcpServers.size.toString(),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
             FormItem(label = { Text(stringResource(R.string.sub_agent_tool_task)) }) {
                 Text(text = taskText(context), style = MaterialTheme.typography.bodySmall)
             }

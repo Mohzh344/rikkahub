@@ -10,8 +10,11 @@ import kotlinx.serialization.json.put
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
+import me.rerere.rikkahub.data.ai.subagent.SubAgentApprovalRegistry
 import me.rerere.rikkahub.data.ai.subagent.SubAgentRunner
 import me.rerere.rikkahub.data.datastore.Settings
+import me.rerere.rikkahub.data.model.SubAgent
+import me.rerere.rikkahub.data.model.SubAgentApprovalMode
 import me.rerere.rikkahub.utils.JsonInstantPretty
 import kotlin.uuid.Uuid
 
@@ -34,6 +37,7 @@ fun createSubAgentTools(
     settings: Settings,
     conversationId: Uuid,
     runner: SubAgentRunner,
+    approvalRegistry: SubAgentApprovalRegistry,
 ): List<Tool> {
     val listTool = Tool(
         name = LIST_SUB_AGENTS_TOOL,
@@ -86,6 +90,13 @@ fun createSubAgentTools(
                 required = listOf("agent_id", "task"),
             )
         },
+        needsApproval = { input ->
+            val agentId = input.jsonObject["agent_id"]
+                ?.jsonPrimitive?.contentOrNull
+                ?.let { runCatching { Uuid.parse(it) }.getOrNull() }
+            val agent = agentId?.let { id -> settings.subAgents.find { it.id == id } }
+            needsDelegationApproval(agent, conversationId, approvalRegistry)
+        },
         execute = { input ->
             listOf(UIMessagePart.Text(delegateToSubAgent(runner, conversationId, input.jsonObject)))
         },
@@ -111,5 +122,24 @@ private suspend fun delegateToSubAgent(
         result.reply
     } else {
         SUB_AGENT_FAILURE_PREFIX + (result.error ?: "The sub-agent did not return a result.")
+    }
+}
+
+/**
+ * 委派这一次要不要先问用户。
+ *
+ * 只有「一次任务一次批准」的子代理才问，而且只在用户还没在这个对话里放过它的时候问；
+ * 「跟随主助手」和「不打扰」都不在这里问 —— 主助手的模式已经在工具列表上生效了。
+ * 认不出是哪个子代理时不问：那种调用本来就会失败，没必要先打扰用户。
+ */
+fun needsDelegationApproval(
+    agent: SubAgent?,
+    conversationId: Uuid,
+    approvalRegistry: SubAgentApprovalRegistry,
+): Boolean {
+    if (agent == null) return false
+    return when (agent.approvalMode) {
+        SubAgentApprovalMode.ONCE -> !approvalRegistry.isApprovedForConversation(conversationId, agent.id)
+        SubAgentApprovalMode.FOLLOW, SubAgentApprovalMode.NEVER -> false
     }
 }

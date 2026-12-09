@@ -2009,4 +2009,15 @@
     <string name="approval_mode_smart_desc">เครื่องมือทำงานโดยไม่ถาม แต่จะถามก่อนลบ ส่ง ใช้จ่าย หรือสิ่งที่ย้อนกลับไม่ได้</string>
     <string name="approval_mode_always">ถามทุกครั้ง</string>
     <string name="approval_mode_always_desc">ทุกการเรียกเครื่องมือจะรอการอนุมัติจากคุณ</string>
+    <string name="sub_agent_detail_approval">การอนุมัติ</string>
+    <string name="sub_agent_detail_approval_desc">เมื่อไรที่เอเจนต์ย่อยนี้ต้องรอคุณ</string>
+    <string name="sub_agent_detail_approval_once">อนุมัติหนึ่งครั้งต่อหนึ่งงาน</string>
+    <string name="sub_agent_detail_approval_once_desc">คุณอนุมัติงานหนึ่งครั้ง แล้วมันจะทำด้วยเครื่องมือที่อนุญาตจนจบโดยไม่ถามอีก</string>
+    <string name="sub_agent_detail_approval_follow">ตามผู้ช่วยหลัก</string>
+    <string name="sub_agent_detail_approval_follow_desc">ใช้โหมดอนุมัติของผู้ช่วยที่มอบงานให้</string>
+    <string name="sub_agent_detail_approval_never">ไม่ต้องอนุมัติ</string>
+    <string name="sub_agent_detail_approval_never_desc">ทำทันที ไม่มีแม้แต่การ์ดงาน</string>
+    <string name="sub_agent_tool_allowed_tools">เครื่องมือที่อนุญาต</string>
+    <string name="sub_agent_tool_allowed_mcp">เซิร์ฟเวอร์ MCP</string>
+    <string name="sub_agent_detail_no_tools">ไม่มีเครื่องมือในตัว</string>
 </resources>

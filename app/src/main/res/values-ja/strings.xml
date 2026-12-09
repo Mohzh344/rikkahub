@@ -2009,4 +2009,15 @@ mDNSアドレス: .localホスト名を使用し、IPを知らなくても同じ
     <string name="approval_mode_smart_desc">ツールは確認なしで動きます。削除、送信、支払い、取り消せない操作の前には確認します。</string>
     <string name="approval_mode_always">すべて確認</string>
     <string name="approval_mode_always_desc">ツール呼び出しのたびに承認を待ちます。</string>
+    <string name="sub_agent_detail_approval">承認</string>
+    <string name="sub_agent_detail_approval_desc">このサブエージェントが待つタイミング。</string>
+    <string name="sub_agent_detail_approval_once">タスクごとに1回承認</string>
+    <string name="sub_agent_detail_approval_once_desc">タスクを一度承認すると、許可されたツールで最後まで実行し、もう聞きません。</string>
+    <string name="sub_agent_detail_approval_follow">メインのアシスタントに従う</string>
+    <string name="sub_agent_detail_approval_follow_desc">タスクを渡したアシスタントの承認モードを使います。</string>
+    <string name="sub_agent_detail_approval_never">承認なし</string>
+    <string name="sub_agent_detail_approval_never_desc">タスクカードも出さずにすぐ実行します。</string>
+    <string name="sub_agent_tool_allowed_tools">許可されたツール</string>
+    <string name="sub_agent_tool_allowed_mcp">MCP サーバー</string>
+    <string name="sub_agent_detail_no_tools">組み込みツールはありません</string>
 </resources>

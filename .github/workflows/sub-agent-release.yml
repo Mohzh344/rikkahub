@@ -8,6 +8,8 @@ on:
 
 jobs:
   build:
+    # 用户要求：子代理审批那部分做完之前不出签名包。设置仓库变量 SIGNED_BUILD_ENABLED=true 才跑
+    if: ${{ vars.SIGNED_BUILD_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write   # 发布 Release 需要写权限

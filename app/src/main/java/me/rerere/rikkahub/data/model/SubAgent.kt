@@ -37,6 +37,8 @@ data class SubAgent(
     val maxSteps: Int? = SUB_AGENT_MAX_STEPS,
     /** 是否在同一个对话里保留与这个子代理的上下文 */
     val keepContext: Boolean = true,
+    /** 审批方式：一次任务一次批准（默认）、跟随主助手、或者不打扰 */
+    val approvalMode: SubAgentApprovalMode = SubAgentApprovalMode.ONCE,
     /** 关掉的子代理不出现在委派工具里，也不能被调用 */
     val enabled: Boolean = true,
 )

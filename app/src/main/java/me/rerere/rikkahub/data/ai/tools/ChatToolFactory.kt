@@ -8,6 +8,7 @@ import me.rerere.ai.provider.BuiltInTools
 import me.rerere.ai.provider.Model
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.rikkahub.data.ai.mcp.McpManager
+import me.rerere.rikkahub.data.ai.subagent.SubAgentApprovalRegistry
 import me.rerere.rikkahub.data.ai.subagent.SubAgentRunner
 import me.rerere.rikkahub.data.ai.tools.local.LocalTools
 import me.rerere.rikkahub.data.datastore.Settings
@@ -50,6 +51,7 @@ class ChatToolFactory(
     private val backgroundShellManager: BackgroundShellManager,
     // 延迟取，SubAgentRunner 自己又要用这个工厂给子代理建工具，构造时取会成环
     private val subAgentRunner: () -> SubAgentRunner,
+    private val subAgentApprovalRegistry: SubAgentApprovalRegistry,
 ) {
     suspend fun createTools(
         settings: Settings,
@@ -69,7 +71,7 @@ class ChatToolFactory(
             }
             addAll(localTools.getTools(assistant.localTools))
             if (assistant.enableSubAgents) {
-                addAll(createSubAgentTools(settings, conversationId, subAgentRunner()))
+                addAll(createSubAgentTools(settings, conversationId, subAgentRunner(), subAgentApprovalRegistry))
             }
             if (assistant.enableRecentChatsReference) {
                 addAll(createConversationTools(conversationRepository, assistant.id))

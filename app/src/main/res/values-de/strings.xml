@@ -2007,4 +2007,15 @@
     <string name="approval_mode_smart_desc">Werkzeuge laufen ohne Nachfragen. Vor Löschen, Senden, Ausgeben oder Unumkehrbarem fragt der Assistent.</string>
     <string name="approval_mode_always">Für alles nachfragen</string>
     <string name="approval_mode_always_desc">Jeder Werkzeugaufruf wartet auf deine Freigabe.</string>
+    <string name="sub_agent_detail_approval">Freigabe</string>
+    <string name="sub_agent_detail_approval_desc">Wann dieser Unteragent auf dich warten muss.</string>
+    <string name="sub_agent_detail_approval_once">Eine Freigabe pro Aufgabe</string>
+    <string name="sub_agent_detail_approval_once_desc">Du gibst die Aufgabe einmal frei, danach läuft sie mit ihren erlaubten Werkzeugen ohne weitere Nachfrage.</string>
+    <string name="sub_agent_detail_approval_follow">Dem Hauptassistenten folgen</string>
+    <string name="sub_agent_detail_approval_follow_desc">Übernimmt den Freigabemodus des Assistenten, der die Aufgabe übergeben hat.</string>
+    <string name="sub_agent_detail_approval_never">Keine Freigabe</string>
+    <string name="sub_agent_detail_approval_never_desc">Läuft sofort, ohne Aufgabenkarte.</string>
+    <string name="sub_agent_tool_allowed_tools">Erlaubte Werkzeuge</string>
+    <string name="sub_agent_tool_allowed_mcp">MCP-Server</string>
+    <string name="sub_agent_detail_no_tools">Keine eingebauten Werkzeuge</string>
 </resources>
