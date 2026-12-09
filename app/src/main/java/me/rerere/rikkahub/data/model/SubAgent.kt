@@ -31,6 +31,10 @@ data class SubAgent(
     val localTools: List<LocalToolOption> = emptyList(),
     /** 是否允许子代理使用内置的联网搜索 */
     val enableWebSearch: Boolean = false,
+    /** 一次任务的最长运行时间（分钟），null 表示不限制 */
+    val timeoutMinutes: Int? = SUB_AGENT_TIMEOUT_MINUTES,
+    /** 一次任务最多请求模型的次数，null 表示不限制 */
+    val maxSteps: Int? = SUB_AGENT_MAX_STEPS,
     /** 是否在同一个对话里保留与这个子代理的上下文 */
     val keepContext: Boolean = true,
     /** 关掉的子代理不出现在委派工具里，也不能被调用 */
@@ -40,8 +44,8 @@ data class SubAgent(
 /** 子代理一次任务最多请求模型的次数，和主对话的 agent 循环共用同一个上限语义 */
 const val SUB_AGENT_MAX_STEPS = 24
 
-/** 子代理一次任务的最长运行时间（秒），超时按失败返回给主助手 */
-const val SUB_AGENT_TIMEOUT_SECONDS = 300
+/** 子代理一次任务的默认时长上限（分钟），超时按失败返回给主助手 */
+const val SUB_AGENT_TIMEOUT_MINUTES = 5
 
 /** 保留上下文时最多带上的历史字符数，超出后从最早的消息开始丢 */
 const val SUB_AGENT_CONTEXT_MAX_CHARS = 24_000

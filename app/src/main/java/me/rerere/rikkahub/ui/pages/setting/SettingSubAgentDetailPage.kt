@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,8 +13,10 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -32,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.ai.provider.ModelType
@@ -42,6 +46,8 @@ import me.rerere.rikkahub.R
 import me.rerere.rikkahub.Screen
 import me.rerere.rikkahub.data.ai.mcp.McpServerConfig
 import me.rerere.rikkahub.data.ai.tools.local.LocalToolOption
+import me.rerere.rikkahub.data.model.SUB_AGENT_MAX_STEPS
+import me.rerere.rikkahub.data.model.SUB_AGENT_TIMEOUT_MINUTES
 import me.rerere.rikkahub.data.model.SubAgent
 import me.rerere.rikkahub.ui.components.ai.ModelField
 import me.rerere.rikkahub.ui.components.ai.ModelListSheet
@@ -285,6 +291,29 @@ private fun SubAgentDetailContent(
             }
         }
 
+        CardGroup(title = { Text(stringResource(R.string.sub_agent_detail_limits)) }) {
+            formItem(
+                headlineContent = { Text(stringResource(R.string.sub_agent_detail_timeout)) },
+                supportingContent = { Text(stringResource(R.string.sub_agent_detail_timeout_desc)) },
+            ) {
+                NumberLimitField(
+                    value = agent.timeoutMinutes,
+                    fallback = SUB_AGENT_TIMEOUT_MINUTES,
+                    onValueChange = { onUpdate(agent.copy(timeoutMinutes = it)) },
+                )
+            }
+            formItem(
+                headlineContent = { Text(stringResource(R.string.sub_agent_detail_max_steps)) },
+                supportingContent = { Text(stringResource(R.string.sub_agent_detail_max_steps_desc)) },
+            ) {
+                NumberLimitField(
+                    value = agent.maxSteps,
+                    fallback = SUB_AGENT_MAX_STEPS,
+                    onValueChange = { onUpdate(agent.copy(maxSteps = it)) },
+                )
+            }
+        }
+
         CardGroup(title = { Text(stringResource(R.string.sub_agent_detail_context)) }) {
             switchItem(
                 checked = agent.keepContext,
@@ -340,4 +369,52 @@ private fun LocalToolOption.titleRes(): Int = when (this) {
     LocalToolOption.Calendar -> R.string.assistant_page_local_tools_calendar_title
     LocalToolOption.ChartDisplay -> R.string.assistant_page_local_tools_chart_display_title
     LocalToolOption.PhoneUse -> R.string.assistant_page_local_tools_phone_use_title
+}
+
+/**
+ * 数字上限：勾上「不限」就是 null，输入框留空或写成 0 时回到默认值。
+ * 关掉「不限」会用输入框里最后那个有效值，没写过就用默认值。
+ */
+@Composable
+private fun NumberLimitField(
+    value: Int?,
+    fallback: Int,
+    onValueChange: (Int?) -> Unit,
+) {
+    val unlimited = value == null
+    var text by remember(value) { mutableStateOf((value ?: fallback).toString()) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = text,
+            onValueChange = { input ->
+                val digits = input.filter { it.isDigit() }.take(4)
+                text = digits
+                val parsed = digits.toIntOrNull()
+                if (parsed != null && parsed > 0) onValueChange(parsed)
+            },
+            enabled = !unlimited,
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Checkbox(
+                checked = unlimited,
+                onCheckedChange = { checked ->
+                    if (checked) {
+                        onValueChange(null)
+                    } else {
+                        onValueChange(text.toIntOrNull()?.takeIf { it > 0 } ?: fallback)
+                    }
+                },
+            )
+            Text(
+                text = stringResource(R.string.sub_agent_detail_unlimited),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
 }

@@ -6,6 +6,7 @@ import com.google.firebase.crashlytics.crashlytics
 import kotlinx.serialization.json.Json
 import me.rerere.rikkahub.AppScope
 import me.rerere.rikkahub.data.ai.ChatRequestFactory
+import me.rerere.rikkahub.data.ai.subagent.SubAgentProgress
 import me.rerere.rikkahub.data.ai.subagent.SubAgentRunner
 import me.rerere.rikkahub.data.ai.tools.ChatToolFactory
 import me.rerere.rikkahub.data.ai.tools.local.LocalTools
@@ -122,12 +123,15 @@ val appModule = module {
         )
     }
 
+    single { SubAgentProgress() }
+
     single {
         SubAgentRunner(
             settingsStore = get(),
             chatToolFactory = get(),
             chatRequestFactory = get(),
             repository = get(),
+            progress = get(),
         )
     }
 

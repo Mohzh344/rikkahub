@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -21,6 +22,7 @@ import me.rerere.ai.ui.UIMessagePart
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AiMagic
 import me.rerere.rikkahub.R
+import me.rerere.rikkahub.data.ai.subagent.SubAgentProgress
 import me.rerere.rikkahub.data.ai.tools.DELEGATE_SUB_AGENT_TOOL
 import me.rerere.rikkahub.data.ai.tools.SUB_AGENT_FAILURE_PREFIX
 import me.rerere.rikkahub.data.datastore.Settings
@@ -28,7 +30,9 @@ import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.model.SubAgent
 import me.rerere.rikkahub.ui.modifier.shimmer
 import me.rerere.ui.components.FormItem
+import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
+import kotlin.uuid.Uuid
 
 /**
  * 委派给子代理的调用：标题是子代理的名字和状态，展开能看到任务，详情里是完整的任务和回复。
@@ -59,14 +63,51 @@ object SubAgentToolUI : ToolUIRenderer {
     override fun Summary(context: ToolUIContext) {
         val task = taskText(context)
         if (task.isBlank()) return
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (context.loading) {
+                RunningLine(context)
+            }
+            Text(
+                text = task,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.shimmer(isLoading = context.loading),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+
+    /** 跑着的时候显示已经过去的时间和当前步数；结束、失败或取消后这一行就消失 */
+    @Composable
+    private fun RunningLine(context: ToolUIContext) {
+        val progressRegistry: SubAgentProgress = koinInject()
+        val runs by progressRegistry.runs.collectAsStateWithLifecycle()
+        val agentId = context.arguments.getStringContent("agent_id")
+            ?.let { runCatching { Uuid.parse(it) }.getOrNull() }
+        val run = agentId?.let { runs[it] }
+        val startedAt = run?.startedAt
+        val elapsed by produceState(0L, startedAt) {
+            while (true) {
+                value = startedAt?.let { (System.currentTimeMillis() - it) / 1000 } ?: 0L
+                delay(1000)
+            }
+        }
         Text(
-            text = task,
+            text = stringResource(
+                R.string.sub_agent_tool_progress,
+                formatElapsed(elapsed),
+                run?.steps ?: 0,
+            ),
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            modifier = Modifier.shimmer(isLoading = context.loading),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            color = MaterialTheme.colorScheme.primary,
         )
+    }
+
+    private fun formatElapsed(seconds: Long): String {
+        val minutes = seconds / 60
+        val rest = seconds % 60
+        return "%d:%02d".format(minutes, rest)
     }
 
     @Composable

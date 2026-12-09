@@ -715,7 +715,7 @@
   <string name="setting_display_page_skip_crop_image_desc">Skip crop interface after importing images or taking photos</string>
   <string name="setting_display_page_skip_crop_image_title">Skip Image Editing</string>
   <string name="setting_display_page_title">Display Settings</string>
-  <string name="setting_display_page_tts_only_read_quoted_desc">When enabled, TTS will only read content within quotation marks (including\" \", \' \', “”, ‘’, 「」, 『』)</string>
+  <string name="setting_display_page_tts_only_read_quoted_desc">When enabled, TTS will only read content within quotation marks (including&quot; &quot;, \' \', “”, ‘’, 「」, 『』)</string>
   <string name="setting_display_page_tts_only_read_quoted_title">TTS Read Quoted Content Only</string>
   <string name="setting_display_page_tts_read_outside_brackets_desc">When enabled, TTS will not read content inside brackets</string>
   <string name="setting_display_page_tts_read_outside_brackets_title">TTS Skip Bracketed Content</string>
@@ -1438,7 +1438,7 @@
   <string name="media_creation_error_kind_unsupported">%1$s doesn\'t support this type of model</string>
   <string name="media_creation_error_task_exists">The task already exists</string>
   <string name="media_creation_error_interrupted">The app was closed before the task finished</string>
-  <string name="media_creation_error_provider_deleted">Provider \"%1$s\" has been deleted</string>
+  <string name="media_creation_error_provider_deleted">Provider &quot;%1$s&quot; has been deleted</string>
   <string name="media_creation_error_no_output">The API returned no results</string>
   <string name="media_creation_error_upload_required">This model needs its assets at public URLs. Set up asset upload in Settings → Media → S3 first.</string>
   <string name="media_creation_error_timeout">Timed out waiting for the result</string>
@@ -1541,7 +1541,7 @@
   <string name="media_creation_page_stop_waiting_title">Stop waiting?</string>
   <string name="media_creation_page_stop_waiting">Stop waiting</string>
   <string name="media_creation_page_keep_waiting">Keep waiting</string>
-  <string name="media_creation_page_stop_waiting_text">The task has already been submitted to the server and can\'t be withdrawn. The server may still complete it and charge for it. After stopping, you can tap \"Keep fetching the result\" at any time.</string>
+  <string name="media_creation_page_stop_waiting_text">The task has already been submitted to the server and can\'t be withdrawn. The server may still complete it and charge for it. After stopping, you can tap &quot;Keep fetching the result&quot; at any time.</string>
   <string name="media_creation_page_delete_record_text">This record and the files it generated will be deleted and can\'t be recovered.</string>
   <string name="media_creation_page_delete_record_active_text">This record is still generating. After deletion its result will no longer be fetched, and any files already generated will be deleted too.</string>
   <string name="media_creation_page_delete_version_text">This version and the files it generated will be deleted and can\'t be recovered. The other %1$d versions will be kept.</string>
@@ -1549,8 +1549,8 @@
   <string name="media_creation_page_previous_version">Previous version</string>
   <string name="media_creation_page_next_version">Next version</string>
   <string name="media_creation_page_new_session">New session</string>
-  <string name="media_creation_page_delete_session_text">The %2$d records in session \"%1$s\" and the files they generated will be deleted and can\'t be recovered.</string>
-  <string name="media_creation_page_delete_session_active_text">The %2$d records in session \"%1$s\" and the files they generated will be deleted and can\'t be recovered. Results of tasks that are still generating will no longer be fetched.</string>
+  <string name="media_creation_page_delete_session_text">The %2$d records in session &quot;%1$s&quot; and the files they generated will be deleted and can\'t be recovered.</string>
+  <string name="media_creation_page_delete_session_active_text">The %2$d records in session &quot;%1$s&quot; and the files they generated will be deleted and can\'t be recovered. Results of tasks that are still generating will no longer be fetched.</string>
   <string name="media_creation_page_sessions_empty">No sessions yet</string>
   <string name="media_creation_page_sessions_empty_hint">Tap the + button to start generating images or videos</string>
   <string name="media_creation_page_record_count">%1$d records</string>
@@ -1877,9 +1877,9 @@
   <string name="assistant_page_local_tools_phone_use_title">Phone Use</string>
   <string name="assistant_page_local_tools_phone_use_desc">Let the AI read the screen and operate other apps on this phone</string>
   <string name="assistant_page_local_tools_phone_use_service_off">The accessibility service is off. Turn this switch off and on again to open the settings. If the system greys the option out, allow restricted settings for this app in App info first.</string>
-  <string name="assistant_page_local_tools_phone_use_enable_service">Turn on \"RikkaHub Phone Use\" in the accessibility settings</string>
-  <string name="assistant_page_local_tools_phone_use_service_stopped">The system has stopped the accessibility service, although the system settings still show it as on (some phones do this after the app is swiped away from recent apps). Turn this switch off and on again to open the settings, then turn \"RikkaHub Phone Use\" off and on there. Locking RikkaHub in recent apps and allowing auto-start keeps it from happening again.</string>
-  <string name="assistant_page_local_tools_phone_use_restart_service">Turn \"RikkaHub Phone Use\" off and on again in the accessibility settings</string>
+  <string name="assistant_page_local_tools_phone_use_enable_service">Turn on &quot;RikkaHub Phone Use&quot; in the accessibility settings</string>
+  <string name="assistant_page_local_tools_phone_use_service_stopped">The system has stopped the accessibility service, although the system settings still show it as on (some phones do this after the app is swiped away from recent apps). Turn this switch off and on again to open the settings, then turn &quot;RikkaHub Phone Use&quot; off and on there. Locking RikkaHub in recent apps and allowing auto-start keeps it from happening again.</string>
+  <string name="assistant_page_local_tools_phone_use_restart_service">Turn &quot;RikkaHub Phone Use&quot; off and on again in the accessibility settings</string>
   <string name="assistant_page_local_tools_phone_use_floating_window_required">Turn on the background floating window first</string>
   <string name="phone_use_accessibility_description">Lets the AI assistant read the screen and perform taps, swipes and text input for you when you enable the Phone Use tool. Nothing is done unless the assistant is running a task you asked for.</string>
   <string name="setting_display_page_auto_compress_title">Auto-compress Context</string>
@@ -1972,7 +1972,7 @@
   <string name="quick_start_page_deepseek_export_desc">Open the DeepSeek website in a browser and sign in, go to Settings → Data management, choose to export all chats, and save the downloaded ZIP file. No need to unzip it.</string>
   <string name="quick_start_page_deepseek_open_web">Open DeepSeek website</string>
   <string name="quick_start_page_deepseek_import_title">Import into RikkaHub</string>
-  <string name="quick_start_page_deepseek_import_desc">Choose the ZIP from the previous step. For each chat, the currently shown branch is imported, including reasoning and attachments, into the current assistant \"%1$s\". Chats that were already imported are skipped, so importing again is safe.</string>
+  <string name="quick_start_page_deepseek_import_desc">Choose the ZIP from the previous step. For each chat, the currently shown branch is imported, including reasoning and attachments, into the current assistant &quot;%1$s&quot;. Chats that were already imported are skipped, so importing again is safe.</string>
   <string name="quick_start_page_deepseek_importing">Importing…</string>
   <string name="quick_start_page_deepseek_import_another">Import another ZIP</string>
   <string name="quick_start_page_deepseek_pick_zip">Choose ZIP file</string>
@@ -1994,4 +1994,11 @@
   <string name="chain_of_thought_summary_steps">Steps: %1$d</string>
   <string name="setting_display_page_swipe_to_conversation_map_title">Swipe Left for Conversation Map</string>
   <string name="setting_display_page_swipe_to_conversation_map_desc">Swipe left on the chat page to open the conversation map. Turn off to avoid opening it by accident while scrolling formulas or code</string>
+    <string name="sub_agent_detail_limits">Limits</string>
+    <string name="sub_agent_detail_timeout">Task time limit</string>
+    <string name="sub_agent_detail_timeout_desc">Minutes one task may run. Turn on &quot;No limit&quot; to let it run until it finishes.</string>
+    <string name="sub_agent_detail_max_steps">Step limit</string>
+    <string name="sub_agent_detail_max_steps_desc">How many times the sub-agent may call the model in one task.</string>
+    <string name="sub_agent_detail_unlimited">No limit</string>
+    <string name="sub_agent_tool_progress">Running · %1$s · step %2$d</string>
 </resources>

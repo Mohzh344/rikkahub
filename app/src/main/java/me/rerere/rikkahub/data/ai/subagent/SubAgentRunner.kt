@@ -24,13 +24,11 @@ import me.rerere.rikkahub.data.datastore.SettingsStore
 import me.rerere.rikkahub.data.datastore.findModelById
 import me.rerere.rikkahub.data.datastore.findProvider
 import me.rerere.rikkahub.data.model.Assistant
-import me.rerere.rikkahub.data.model.SUB_AGENT_MAX_STEPS
-import me.rerere.rikkahub.data.model.SUB_AGENT_TIMEOUT_SECONDS
 import me.rerere.rikkahub.data.model.SubAgent
 import me.rerere.rikkahub.data.model.SubAgentTaskStatus
 import me.rerere.rikkahub.data.repository.SubAgentRepository
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.uuid.Uuid
 
 private const val TAG = "SubAgentRunner"
@@ -55,6 +53,7 @@ class SubAgentRunner(
     private val chatToolFactory: ChatToolFactory,
     private val chatRequestFactory: ChatRequestFactory,
     private val repository: SubAgentRepository,
+    private val progress: SubAgentProgress,
 ) {
     // 同一个对话里对同一个子代理的调用串行执行；不同子代理之间可以并行
     private val locks = ConcurrentHashMap<String, Mutex>()
@@ -92,6 +91,7 @@ class SubAgentRunner(
         task: String,
     ): SubAgentRunResult {
         val taskId = repository.startTask(agent.id, conversationId, task)
+        progress.start(agent.id)
         val history = ArrayList<UIMessage>()
         var finalMessage: UIMessage? = null
         var finishReason: AgentFinishReason? = null
@@ -124,31 +124,44 @@ class SubAgentRunner(
             }
             history.add(UIMessage.user(task))
 
-            withTimeout(SUB_AGENT_TIMEOUT_SECONDS.seconds) {
-                val (request, hooks) = chatRequestFactory.createAgent(
-                    turn = turn,
-                    messages = history.toList(),
-                    processingStatus = MutableStateFlow(null),
-                    usageSource = UsageSource.SUB_AGENT,
-                )
-                runAgent(request.copy(maxSteps = SUB_AGENT_MAX_STEPS), hooks)
+            val (request, hooks) = chatRequestFactory.createAgent(
+                turn = turn,
+                messages = history.toList(),
+                processingStatus = MutableStateFlow(null),
+                usageSource = UsageSource.SUB_AGENT,
+            )
+            val maxSteps = agent.maxSteps ?: Int.MAX_VALUE
+            val execute: suspend () -> Unit = {
+                runAgent(request.copy(maxSteps = maxSteps), hooks)
                     .flowOn(Dispatchers.IO)
                     .collect { event ->
                         when (event) {
-                            is AgentEvent.MessageUpdated -> finalMessage = event.message
+                            is AgentEvent.MessageUpdated -> {
+                                finalMessage = event.message
+                                progress.step(agent.id, event.message.stepCount ?: 0)
+                            }
+
                             is AgentEvent.Finished -> {
                                 finalMessage = event.message
                                 finishReason = event.reason
+                                progress.step(agent.id, event.message.stepCount ?: 0)
                             }
 
                             is AgentEvent.Retrying -> Unit
                         }
                     }
             }
+            // 没设上限就一直跑，取消由调用方的协程负责
+            val timeoutMinutes = agent.timeoutMinutes
+            if (timeoutMinutes == null) {
+                execute()
+            } else {
+                withTimeout(timeoutMinutes.minutes) { execute() }
+            }
         } catch (e: TimeoutCancellationException) {
             return fail(
                 taskId = taskId,
-                reason = "Sub-agent \"${agent.name}\" timed out after ${SUB_AGENT_TIMEOUT_SECONDS}s.",
+                reason = "Sub-agent \"${agent.name}\" timed out after ${agent.timeoutMinutes} minutes.",
                 message = finalMessage,
             )
         } catch (e: CancellationException) {
@@ -167,6 +180,8 @@ class SubAgentRunner(
         } catch (e: Exception) {
             Log.w(TAG, "Sub-agent ${agent.id} failed", e)
             return fail(taskId, e.message ?: e.javaClass.simpleName, finalMessage)
+        } finally {
+            progress.finish(agent.id)
         }
 
         val message = finalMessage
@@ -178,7 +193,7 @@ class SubAgentRunner(
                 "The task needed approval for a tool the sub-agent cannot run on its own."
 
             finishReason == AgentFinishReason.StepLimitReached ->
-                "The sub-agent reached the step limit ($SUB_AGENT_MAX_STEPS) without an answer."
+                "The sub-agent reached the step limit (${agent.maxSteps}) without an answer."
 
             else -> "The sub-agent returned an empty reply."
         }
