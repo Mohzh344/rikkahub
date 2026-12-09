@@ -71,10 +71,11 @@ jobs:
           }
           JSON
 
-      - name: Compile
+      # 不带签名的整包构建：编译、KSP、资源链接、打包一次过，签名的部分交给正式 workflow
+      - name: Build (unsigned)
         run: |
           chmod +x gradlew
-          ./gradlew :app:compileGithubReleaseKotlin :app:compileGithubReleaseUnitTestKotlin --stacktrace
+          ./gradlew :app:assembleGithubRelease --stacktrace
 
       - name: Unit tests
         run: ./gradlew :app:testGithubReleaseUnitTest
