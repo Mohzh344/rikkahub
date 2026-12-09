@@ -1,7 +1,9 @@
 name: Sub-agent Release Build
 
-# 只手动触发：这个工作流是给子代理功能出签名包用的，不跟随日常构建
+# 子代理功能的签名包：推到功能分支或手动触发
 on:
+  push:
+    branches: [feat/sub-agents]
   workflow_dispatch:
 
 jobs:
