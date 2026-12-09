@@ -211,13 +211,15 @@ object SubAgentToolUI : ToolUIRenderer {
             )
             val agent = subAgentOf(context, settings)
             if (agent != null) {
+                // 工具名要在这里先取好：joinToString 的 lambda 不是 @Composable，里面不能读字符串资源
+                val toolsText = if (agent.localTools.isEmpty()) {
+                    stringResource(R.string.sub_agent_detail_no_tools)
+                } else {
+                    agent.localTools.map { stringResource(it.titleRes()) }.joinToString(", ")
+                }
                 FormItem(label = { Text(stringResource(R.string.sub_agent_tool_allowed_tools)) }) {
                     Text(
-                        text = if (agent.localTools.isEmpty()) {
-                            stringResource(R.string.sub_agent_detail_no_tools)
-                        } else {
-                            agent.localTools.joinToString(", ") { stringResource(it.titleRes()) }
-                        },
+                        text = toolsText,
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
