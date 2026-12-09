@@ -2020,4 +2020,9 @@
     <string name="sub_agent_tool_allowed_tools">เครื่องมือที่อนุญาต</string>
     <string name="sub_agent_tool_allowed_mcp">เซิร์ฟเวอร์ MCP</string>
     <string name="sub_agent_detail_no_tools">ไม่มีเครื่องมือในตัว</string>
+    <string name="sub_agent_approval_title">%1$s ขออนุมัติ</string>
+    <string name="sub_agent_approval_note">บันทึก (ไม่บังคับ)</string>
+    <string name="sub_agent_approval_accept">อนุมัติ</string>
+    <string name="sub_agent_approval_reject">ปฏิเสธ</string>
+    <string name="sub_agent_approval_accept_always">อนุมัติ และไม่ต้องถามอีกในบทสนทนานี้</string>
 </resources>

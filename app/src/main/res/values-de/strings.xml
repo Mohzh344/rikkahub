@@ -2018,4 +2018,9 @@
     <string name="sub_agent_tool_allowed_tools">Erlaubte Werkzeuge</string>
     <string name="sub_agent_tool_allowed_mcp">MCP-Server</string>
     <string name="sub_agent_detail_no_tools">Keine eingebauten Werkzeuge</string>
+    <string name="sub_agent_approval_title">%1$s bittet um Freigabe</string>
+    <string name="sub_agent_approval_note">Notiz (optional)</string>
+    <string name="sub_agent_approval_accept">Freigeben</string>
+    <string name="sub_agent_approval_reject">Ablehnen</string>
+    <string name="sub_agent_approval_accept_always">Freigeben, in dieser Unterhaltung nicht mehr fragen</string>
 </resources>

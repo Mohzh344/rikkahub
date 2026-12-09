@@ -2022,4 +2022,9 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
     <string name="sub_agent_tool_allowed_tools">允许的工具</string>
     <string name="sub_agent_tool_allowed_mcp">MCP 服务器</string>
     <string name="sub_agent_detail_no_tools">没有内置工具</string>
+    <string name="sub_agent_approval_title">%1$s 请求批准</string>
+    <string name="sub_agent_approval_note">备注（可选）</string>
+    <string name="sub_agent_approval_accept">同意</string>
+    <string name="sub_agent_approval_reject">拒绝</string>
+    <string name="sub_agent_approval_accept_always">同意，本会话不再询问</string>
 </resources>

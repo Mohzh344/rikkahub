@@ -2020,4 +2020,9 @@ mDNS 주소: .local 호스트네임을 사용하며, IP를 몰라도 같은 네�
     <string name="sub_agent_tool_allowed_tools">허용된 도구</string>
     <string name="sub_agent_tool_allowed_mcp">MCP 서버</string>
     <string name="sub_agent_detail_no_tools">내장 도구 없음</string>
+    <string name="sub_agent_approval_title">%1$s이(가) 승인을 요청합니다</string>
+    <string name="sub_agent_approval_note">메모(선택)</string>
+    <string name="sub_agent_approval_accept">승인</string>
+    <string name="sub_agent_approval_reject">거부</string>
+    <string name="sub_agent_approval_accept_always">승인하고 이 대화에서 더 묻지 않기</string>
 </resources>

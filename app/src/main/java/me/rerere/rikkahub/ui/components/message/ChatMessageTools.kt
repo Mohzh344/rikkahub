@@ -78,6 +78,12 @@ import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.DurationUnit
+import me.rerere.rikkahub.data.ai.subagent.SubAgentApprovalRegistry
+import me.rerere.rikkahub.data.ai.tools.DELEGATE_SUB_AGENT_TOOL
+import me.rerere.rikkahub.ui.components.message.tools.getStringContent
+import me.rerere.hugeicons.stroke.TickDouble01
+import org.koin.compose.koinInject
+import kotlin.uuid.Uuid
 
 @Composable
 fun ChainOfThoughtScope.ChatMessageServerToolStep(tool: UIMessagePart.ServerTool) {
@@ -147,6 +153,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
     tool: UIMessagePart.Tool,
     loading: Boolean = false,
     assistant: Assistant? = null,
+    conversationId: Uuid? = null,
     onToolApproval: ((toolCallId: String, approved: Boolean, reason: String) -> Unit)? = null,
     onToolAnswer: ((toolCallId: String, answer: String) -> Unit)? = null,
 ) {
@@ -234,6 +241,27 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    // 委派卡片多一个「同意，本对话别再问」：放行这个子代理在这个对话里的后续任务
+                    if (conversationId != null && tool.toolName == DELEGATE_SUB_AGENT_TOOL) {
+                        val approvalRegistry: SubAgentApprovalRegistry = koinInject()
+                        val delegateAgentId = context.arguments.getStringContent("agent_id")
+                            ?.let { runCatching { Uuid.parse(it) }.getOrNull() }
+                        if (delegateAgentId != null) {
+                            FilledTonalIconButton(
+                                onClick = {
+                                    approvalRegistry.approveForConversation(conversationId, delegateAgentId)
+                                    onToolApproval(tool.toolCallId, true, "")
+                                },
+                                modifier = Modifier.size(28.dp),
+                            ) {
+                                Icon(
+                                    imageVector = HugeIcons.TickDouble01,
+                                    contentDescription = stringResource(R.string.sub_agent_approval_accept_always),
+                                    modifier = Modifier.size(14.dp)
+                                )
+                            }
+                        }
+                    }
                     FilledTonalIconButton(
                         onClick = { showDenyDialog = true },
                         modifier = Modifier.size(28.dp),

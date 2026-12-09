@@ -2020,4 +2020,9 @@
     <string name="sub_agent_tool_allowed_tools">Разрешённые инструменты</string>
     <string name="sub_agent_tool_allowed_mcp">Серверы MCP</string>
     <string name="sub_agent_detail_no_tools">Встроенных инструментов нет</string>
+    <string name="sub_agent_approval_title">%1$s просит подтверждение</string>
+    <string name="sub_agent_approval_note">Заметка (необязательно)</string>
+    <string name="sub_agent_approval_accept">Разрешить</string>
+    <string name="sub_agent_approval_reject">Отклонить</string>
+    <string name="sub_agent_approval_accept_always">Разрешить и больше не спрашивать в этом диалоге</string>
 </resources>

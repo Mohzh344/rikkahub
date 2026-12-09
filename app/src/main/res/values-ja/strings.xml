@@ -2020,4 +2020,9 @@ mDNSアドレス: .localホスト名を使用し、IPを知らなくても同じ
     <string name="sub_agent_tool_allowed_tools">許可されたツール</string>
     <string name="sub_agent_tool_allowed_mcp">MCP サーバー</string>
     <string name="sub_agent_detail_no_tools">組み込みツールはありません</string>
+    <string name="sub_agent_approval_title">%1$s が承認を求めています</string>
+    <string name="sub_agent_approval_note">メモ（任意）</string>
+    <string name="sub_agent_approval_accept">承認</string>
+    <string name="sub_agent_approval_reject">拒否</string>
+    <string name="sub_agent_approval_accept_always">承認して、この会話ではもう聞かない</string>
 </resources>

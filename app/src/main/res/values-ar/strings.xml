@@ -2018,4 +2018,9 @@
     <string name="sub_agent_tool_allowed_tools">الأدوات المسموحة</string>
     <string name="sub_agent_tool_allowed_mcp">خوادم MCP</string>
     <string name="sub_agent_detail_no_tools">ما كايناش أدوات مدمجة</string>
+    <string name="sub_agent_approval_title">%1$s كيطلب موافقة</string>
+    <string name="sub_agent_approval_note">ملاحظة (اختياري)</string>
+    <string name="sub_agent_approval_accept">موافق</string>
+    <string name="sub_agent_approval_reject">رفض</string>
+    <string name="sub_agent_approval_accept_always">موافق، وما تسولنيش مرة أخرى فهاد المحادثة</string>
 </resources>

@@ -2020,4 +2020,9 @@
     <string name="sub_agent_tool_allowed_tools">Allowed tools</string>
     <string name="sub_agent_tool_allowed_mcp">MCP servers</string>
     <string name="sub_agent_detail_no_tools">No built-in tools</string>
+    <string name="sub_agent_approval_title">%1$s asks for approval</string>
+    <string name="sub_agent_approval_note">Note (optional)</string>
+    <string name="sub_agent_approval_accept">Approve</string>
+    <string name="sub_agent_approval_reject">Reject</string>
+    <string name="sub_agent_approval_accept_always">Approve, don't ask again in this conversation</string>
 </resources>

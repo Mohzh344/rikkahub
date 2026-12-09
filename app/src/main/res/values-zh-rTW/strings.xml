@@ -2018,4 +2018,9 @@
     <string name="sub_agent_tool_allowed_tools">允許的工具</string>
     <string name="sub_agent_tool_allowed_mcp">MCP 伺服器</string>
     <string name="sub_agent_detail_no_tools">沒有內建工具</string>
+    <string name="sub_agent_approval_title">%1$s 請求批准</string>
+    <string name="sub_agent_approval_note">備註（選填）</string>
+    <string name="sub_agent_approval_accept">同意</string>
+    <string name="sub_agent_approval_reject">拒絕</string>
+    <string name="sub_agent_approval_accept_always">同意，本會話不再詢問</string>
 </resources>
