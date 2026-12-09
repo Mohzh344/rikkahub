@@ -81,7 +81,6 @@ import kotlin.time.DurationUnit
 import me.rerere.rikkahub.data.ai.subagent.SubAgentApprovalRegistry
 import me.rerere.rikkahub.data.ai.tools.DELEGATE_SUB_AGENT_TOOL
 import me.rerere.rikkahub.ui.components.message.tools.getStringContent
-import me.rerere.hugeicons.stroke.TickDouble01
 import org.koin.compose.koinInject
 import kotlin.uuid.Uuid
 
@@ -255,7 +254,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                 modifier = Modifier.size(28.dp),
                             ) {
                                 Icon(
-                                    imageVector = HugeIcons.TickDouble01,
+                                    imageVector = HugeIcons.Tick01,
                                     contentDescription = stringResource(R.string.sub_agent_approval_accept_always),
                                     modifier = Modifier.size(14.dp)
                                 )
