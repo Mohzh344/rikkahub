@@ -47,16 +47,16 @@ data class SubAgentTaskEntity(
     @ColumnInfo("step_count")
     val stepCount: Int = 0,
     /** 输入 token，提供方没返回用量时是 0 */
-    @ColumnInfo("prompt_tokens")
+    @ColumnInfo("prompt_tokens", defaultValue = "0")
     val promptTokens: Int = 0,
     /** 输出 token */
-    @ColumnInfo("completion_tokens")
+    @ColumnInfo("completion_tokens", defaultValue = "0")
     val completionTokens: Int = 0,
     /** 命中缓存的输入 token */
-    @ColumnInfo("cached_tokens")
+    @ColumnInfo("cached_tokens", defaultValue = "0")
     val cachedTokens: Int = 0,
     /** 提供方有没有返回 token 用量 */
-    @ColumnInfo("usage_reported")
+    @ColumnInfo("usage_reported", defaultValue = "0")
     val usageReported: Boolean = false,
     /** 子代理最后一条回复的正文 */
     @ColumnInfo("reply")
