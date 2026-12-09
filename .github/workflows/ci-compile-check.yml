@@ -71,11 +71,11 @@ jobs:
           }
           JSON
 
-      # 不带签名的整包构建：编译、KSP、资源链接、打包一次过，签名的部分交给正式 workflow
-      - name: Build (unsigned)
+      # debug 包用默认调试签名，编译、KSP、资源链接、打包一次过，签名的部分交给正式 workflow
+      - name: Build (debug)
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleGithubRelease --stacktrace
+          ./gradlew :app:assembleGithubDebug --stacktrace
 
       - name: Unit tests
         run: ./gradlew :app:testGithubReleaseUnitTest
