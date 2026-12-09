@@ -1,5 +1,6 @@
 package me.rerere.rikkahub.data.ai.subagent
 
+import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.UIMessage
 import me.rerere.rikkahub.data.model.SubAgent
 import org.junit.Assert.assertEquals
@@ -43,7 +44,8 @@ class SubAgentPromptingTest {
 
         val trimmed = trimSubAgentContext(messages, maxChars = 30)
 
-        assertEquals(messages.last().role, trimmed.first().role)
+        assertEquals(MessageRole.USER, trimmed.first().role)
+        assertEquals(2, trimmed.size)
     }
 
     @Test
