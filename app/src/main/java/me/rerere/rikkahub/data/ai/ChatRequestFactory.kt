@@ -137,11 +137,12 @@ class ChatRequestFactory(
         processingStatus: MutableStateFlow<String?>,
         takePendingParts: suspend () -> List<UIMessagePart> = { emptyList() },
         pauseAfterTools: (UIMessage) -> Boolean = { false },
+        usageSource: UsageSource = UsageSource.CHAT,
     ): Pair<AgentRequest, AgentHooks> {
         val request = AgentRequest(
             provider = usageRecorder.wrap(
                 providerManager.getProviderByType(turn.providerSetting),
-                UsageTag(UsageSource.CHAT, turn.assistant.id, turn.conversationId),
+                UsageTag(usageSource, turn.assistant.id, turn.conversationId),
             ),
             providerSetting = turn.providerSetting,
             messages = messages,
